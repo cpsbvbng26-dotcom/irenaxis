@@ -1,0 +1,164 @@
+{
+  "_": "The articles of Japanese law that docs/legal-review.ja.md relies on. tools/statutes.js fetches each one from the e-Gov law API (v1) once a week and compares its SHA-256 with the value here. The texts are kept in verification/statutes-texts.json. A value is recorded again only with `node tools/statutes.js --record`, after the changed text has been read and the legal review and the policies checked.",
+  "statutes": [
+    {
+      "law_id": "415AC0000000057",
+      "article": "2",
+      "label": "第 2 条",
+      "title": "個人情報の保護に関する法律",
+      "sha256": "dbb929584c0cc1037622a578c68615157e3e46dbc821526be1381d2de3a6e660"
+    },
+    {
+      "law_id": "415AC0000000057",
+      "article": "16",
+      "label": "第 16 条",
+      "title": "個人情報の保護に関する法律",
+      "sha256": "8d063767088475dc02c184570f20854841ac91e00fb935ed3320409ad99e5b17"
+    },
+    {
+      "law_id": "415AC0000000057",
+      "article": "21",
+      "label": "第 21 条",
+      "title": "個人情報の保護に関する法律",
+      "sha256": "31a2d9bedd9c8222212b10aed08b2fe870b81f01ac4366fc716a4369953e670d"
+    },
+    {
+      "law_id": "415AC0000000057",
+      "article": "32",
+      "label": "第 32 条",
+      "title": "個人情報の保護に関する法律",
+      "sha256": "508ab29ca2664bc626001f3fccc2e5d3238b7c52780b74e5f08c093bf639fe95"
+    },
+    {
+      "law_id": "415AC0000000057",
+      "article": "33",
+      "label": "第 33 条",
+      "title": "個人情報の保護に関する法律",
+      "sha256": "03e6c8cd20328cf92b01ebf29ce01699ccb0488c5515f34a6571b65b0c496f5a"
+    },
+    {
+      "law_id": "415AC0000000057",
+      "article": "34",
+      "label": "第 34 条",
+      "title": "個人情報の保護に関する法律",
+      "sha256": "da3c1a981ae9a61ea47cb7d5ee7bc49aa0caf79c7677774de2450dd0ca55f60e"
+    },
+    {
+      "law_id": "415AC0000000057",
+      "article": "35",
+      "label": "第 35 条",
+      "title": "個人情報の保護に関する法律",
+      "sha256": "4590ecd518049fcf8a384ca94028d4dd292e10a606cb0750ab51ed681a68c27d"
+    },
+    {
+      "law_id": "140AC0000000045",
+      "article": "230",
+      "label": "第 230 条",
+      "title": "刑法",
+      "sha256": "ac736dabc949267bfc96e7bdb12ad19dc0409e60840f3515e06ac0b4f56c95a6"
+    },
+    {
+      "law_id": "412AC0000000061",
+      "article": "3",
+      "label": "第 3 条",
+      "title": "消費者契約法",
+      "sha256": "b33c20e112f271cc652f5e249dfc179b3aa18a8cb6fb80e84f63918be33a37fa"
+    },
+    {
+      "law_id": "412AC0000000061",
+      "article": "8",
+      "label": "第 8 条",
+      "title": "消費者契約法",
+      "sha256": "e448b8aeb7b5a1e82040051acc71a04a083dfd3ff1b40fa48183e7b250cf1820"
+    },
+    {
+      "law_id": "129AC0000000089",
+      "article": "416",
+      "label": "第 416 条",
+      "title": "民法",
+      "sha256": "9453e8314878913b7a4e3812f1702fcd02c14724687a8da580efbc237609a43e"
+    },
+    {
+      "law_id": "129AC0000000089",
+      "article": "709",
+      "label": "第 709 条",
+      "title": "民法",
+      "sha256": "560e4d946b0d1f1f66d15f99a27226a80ea53f9e692a07b17248e319b566aacc"
+    },
+    {
+      "law_id": "359AC0000000086",
+      "article": "27_12",
+      "label": "第 27 条の 12",
+      "title": "電気通信事業法",
+      "sha256": "79544bb2ddce61207c1ab88cbc99135d3de82e151754084ab3d2b15d2b262db9"
+    },
+    {
+      "law_id": "405AC0000000047",
+      "article": "2",
+      "items": [
+        "1",
+        "2"
+      ],
+      "label": "第 2 条第 1 項第 1 号・第 2 号",
+      "title": "不正競争防止法",
+      "sha256": "900c33bc3c6d3b7db92cc13678d27b03af57f0dfdab5215edabbea437fb08484"
+    },
+    {
+      "law_id": "334AC0000000127",
+      "article": "25",
+      "label": "第 25 条",
+      "title": "商標法",
+      "sha256": "e1cd4c4290fdca9b93e0fd753c50e9fe5c6e353650609eb3f0d044c66797c405"
+    },
+    {
+      "law_id": "345AC0000000048",
+      "article": "13",
+      "label": "第 13 条",
+      "title": "著作権法",
+      "sha256": "1ab0df8c056c46acb67ede3b8d3c7497631a8406cb4a775f4d9eee9aa6d16ce5"
+    },
+    {
+      "law_id": "345AC0000000048",
+      "article": "32",
+      "label": "第 32 条",
+      "title": "著作権法",
+      "sha256": "0ae16e1fbe69099cfd598017df1a0eb511934db3372be7a9e8c237675c04b66d"
+    },
+    {
+      "law_id": "413AC0000000137",
+      "article": "3",
+      "label": "第 3 条",
+      "title": "特定電気通信による情報の流通によって発生する権利侵害等への対処に関する法律",
+      "sha256": "9f05c7e2fe9ecab1efe8ede9c10d514666a5608c63b71baff767ccf15e8f3f32"
+    },
+    {
+      "law_id": "327AC0100000239",
+      "article": "2",
+      "label": "第 2 条",
+      "title": "旅行業法",
+      "sha256": "70347eabb4b8bd0e5471c6f97992c9b7c5f3e3765309b955d3136c718e1731ab"
+    },
+    {
+      "law_id": "327AC0100000239",
+      "article": "3",
+      "label": "第 3 条",
+      "title": "旅行業法",
+      "sha256": "f0713c5ddcd489b4f25324d41d1c699b861682aa52c36b45ff2be50d94fbb56d"
+    },
+    {
+      "law_id": "428AC1000000012",
+      "article": "10",
+      "label": "第 10 条",
+      "title": "戦没者の遺骨収集の推進に関する法律",
+      "sha256": "cb71801f688b331e4e24109702ae600dda0285e07097f3b9824eb15d28e3990e"
+    },
+    {
+      "law_id": "428AC1000000012",
+      "article": "11",
+      "label": "第 11 条",
+      "title": "戦没者の遺骨収集の推進に関する法律",
+      "sha256": "0112df41251268d8dfe06ec7d40459e0d113ceaa6678bf2384577d8201fe3f2b"
+    }
+  ],
+  "recorded": "2026-12-29"
+}
