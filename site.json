@@ -1,0 +1,27 @@
+{
+  "name": "Irenaxis",
+  "subtitle": {
+    "ja": "戦没船員の記録と追悼",
+    "en": "Records and remembrance of seafarers lost in war"
+  },
+  "baseUrl": "https://irenaxis.vercel.app/",
+  "published": "2026-12-29",
+  "operator": "Takuya Nemoto",
+  "orcid": "0009-0000-1406-0547",
+  "updated": "2026-12-29",
+  "pages": [
+    "index",
+    "record",
+    "sources",
+    "days",
+    "mission",
+    "policy",
+    "governance",
+    "terms",
+    "privacy",
+    "takedown",
+    "disclaimer",
+    "changes",
+    "contact"
+  ]
+}
