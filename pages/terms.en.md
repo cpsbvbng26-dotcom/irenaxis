@@ -10,6 +10,13 @@ Irenaxis publishes, free of charge, pages on the records and remembrance of the 
 
 The text of the pages may be used under CC BY 4.0, which means naming Irenaxis and the address of the page as the source. The rights in the sources themselves follow the rules of the institutions that hold them.
 
+## Copyright and quotation
+
+- The copyright in the text of the pages is the operator's, and the text may be used under CC BY 4.0.
+- Where a page quotes a source, it does so as a quotation under Article 32 of Japan's Copyright Act, naming the source and only as far as needed.
+- The rights in the sources themselves follow the rules of the institutions that hold them. Notices and instructions of the state are not the subject of copyright under Article 13 of the Copyright Act; whether a source is one is checked for each source.
+- No images of the sources are put up.
+
 ## What is not allowed
 
 - Presenting the text of a page as if Irenaxis or the operator had said something they did not say.

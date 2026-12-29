@@ -30,11 +30,15 @@ node tools/statutes.js      # 法務の点検が頼る条文を e-Gov から取�
 
 依存はありません。Node.js 22 だけで動きます。生成物は `site/` で、手で直しません。
 
-検査は言語モデルを使いません。数え、照らし、決まった語を探すだけです。GitHub Actions が、push と PR のたびと毎週、頁の検査を回します（`.github/workflows/check.yml`）。条文の見張りは毎週です（`.github/workflows/statutes.yml`）。
+検査は言語モデルを使いません。数え、照らし、決まった語を探すだけです。GitHub Actions で次の三つが動きます。
+
+- `.github/workflows/check.yml`：push と PR のたびと毎週、頁を作り直して検査します。生成物が元の頁とずれていないかも見ます。
+- `.github/workflows/statutes.yml`：毎週、法令の条文を e-Gov から取り寄せて照らします。
+- `.github/workflows/live.yml`：main に入るたびと毎週、配っているサイトが作った頁と同じかを照らします（`tools/live.js`）。入ったあとは、IndexNow に頁の URL を知らせます（`tools/indexnow.js`）。
 
 ## 定めと記録
 
-- 頁：[運営理念・声明](https://irenaxis.vercel.app/mission.ja.html)、[運営の決まり](https://irenaxis.vercel.app/governance.ja.html)、[利用規約](https://irenaxis.vercel.app/terms.ja.html)、[個人情報の取り扱いについて](https://irenaxis.vercel.app/privacy.ja.html)、[訂正と削除](https://irenaxis.vercel.app/takedown.ja.html)、[免責事項](https://irenaxis.vercel.app/disclaimer.ja.html)、[変更の告知](https://irenaxis.vercel.app/changes.ja.html)
+- 頁：[会則](https://irenaxis.vercel.app/constitution.ja.html)、[年次報告](https://irenaxis.vercel.app/report.ja.html)、[運営理念・声明](https://irenaxis.vercel.app/mission.ja.html)、[運営の決まり](https://irenaxis.vercel.app/governance.ja.html)、[利用規約](https://irenaxis.vercel.app/terms.ja.html)、[個人情報の取り扱いについて](https://irenaxis.vercel.app/privacy.ja.html)、[訂正と削除](https://irenaxis.vercel.app/takedown.ja.html)、[免責事項](https://irenaxis.vercel.app/disclaimer.ja.html)、[変更の告知](https://irenaxis.vercel.app/changes.ja.html)、[法令の本文](https://irenaxis.vercel.app/statutes.ja.html)
 - 法務の点検：[docs/legal-review.ja.md](docs/legal-review.ja.md)
 - 商標：2026-12-29 に、Muse（Meta）が運営者の求めで J-PlatPat（「Irenaxis」「イレナクシス」、称呼の検索も）、WIPO Global Brand Database、EUIPO eSearch で調べ、どれも 0 件でした。今回の検索で見つからなかった、という意味です。
 

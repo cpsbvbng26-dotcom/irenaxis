@@ -1,0 +1,28 @@
+# Irenaxis
+
+> Records and remembrance of the Aikoku Maru and Truk. 愛国丸とトラック島の記録と追悼。A citizens' group (an unincorporated association) run by one person, Takuya Nemoto (https://orcid.org/0009-0000-1406-0547). No legal personality, no consultative status with the United Nations, no money and no donations. It accepts no testimonies or submissions from others.
+
+What the sources establish and what is handed down are written apart. One entry is confirmed from the sources so far. Where this file and a page differ, the page applies.
+
+## Pages
+
+- [index](https://irenaxis.vercel.app/) / [index (ja)](https://irenaxis.vercel.app/index.ja.html)
+- [record](https://irenaxis.vercel.app/record.html) / [record (ja)](https://irenaxis.vercel.app/record.ja.html)
+- [sources](https://irenaxis.vercel.app/sources.html) / [sources (ja)](https://irenaxis.vercel.app/sources.ja.html)
+- [days](https://irenaxis.vercel.app/days.html) / [days (ja)](https://irenaxis.vercel.app/days.ja.html)
+- [news](https://irenaxis.vercel.app/news.html) / [news (ja)](https://irenaxis.vercel.app/news.ja.html)
+- [history](https://irenaxis.vercel.app/history.html) / [history (ja)](https://irenaxis.vercel.app/history.ja.html)
+- [mission](https://irenaxis.vercel.app/mission.html) / [mission (ja)](https://irenaxis.vercel.app/mission.ja.html)
+- [constitution](https://irenaxis.vercel.app/constitution.html) / [constitution (ja)](https://irenaxis.vercel.app/constitution.ja.html)
+- [governance](https://irenaxis.vercel.app/governance.html) / [governance (ja)](https://irenaxis.vercel.app/governance.ja.html)
+- [report](https://irenaxis.vercel.app/report.html) / [report (ja)](https://irenaxis.vercel.app/report.ja.html)
+- [policy](https://irenaxis.vercel.app/policy.html) / [policy (ja)](https://irenaxis.vercel.app/policy.ja.html)
+- [terms](https://irenaxis.vercel.app/terms.html) / [terms (ja)](https://irenaxis.vercel.app/terms.ja.html)
+- [privacy](https://irenaxis.vercel.app/privacy.html) / [privacy (ja)](https://irenaxis.vercel.app/privacy.ja.html)
+- [takedown](https://irenaxis.vercel.app/takedown.html) / [takedown (ja)](https://irenaxis.vercel.app/takedown.ja.html)
+- [disclaimer](https://irenaxis.vercel.app/disclaimer.html) / [disclaimer (ja)](https://irenaxis.vercel.app/disclaimer.ja.html)
+- [changes](https://irenaxis.vercel.app/changes.html) / [changes (ja)](https://irenaxis.vercel.app/changes.ja.html)
+- [statutes](https://irenaxis.vercel.app/statutes.html) / [statutes (ja)](https://irenaxis.vercel.app/statutes.ja.html)
+- [faq](https://irenaxis.vercel.app/faq.html) / [faq (ja)](https://irenaxis.vercel.app/faq.ja.html)
+- [accessibility](https://irenaxis.vercel.app/accessibility.html) / [accessibility (ja)](https://irenaxis.vercel.app/accessibility.ja.html)
+- [contact](https://irenaxis.vercel.app/contact.html) / [contact (ja)](https://irenaxis.vercel.app/contact.ja.html)

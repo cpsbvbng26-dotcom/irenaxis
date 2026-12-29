@@ -17,7 +17,20 @@ Irenaxis is run by one person, the operator. There are no members, no officers a
 
 - Every change to the pages runs fixed checks in GitHub Actions. The checks use no language model; they only count, compare and look for set words.
 - Each time, the checks also make sure that they refuse copies broken on purpose.
+- On every change to main and every week, the site that is served is compared with the build, byte for byte. After a change, IndexNow is told the addresses of the pages.
 - Every week, the pages are built and checked again, and the articles of law that the legal review relies on are fetched from e-Gov and compared with the recorded values. A difference opens a notice in the repository.
+
+## No commercial activity
+
+Irenaxis is served on Vercel's Hobby plan. Section 4 of Vercel's Terms of Service limits the Hobby plan to "personal or non-commercial use". Irenaxis therefore carries out no commercial activity at all.
+
+- It charges nothing, and sells no goods and no services.
+- It shows no advertisements, and has no affiliate links.
+- It asks for no donations, and accepts none.
+- It names no sponsors and no patrons.
+- No one who writes or serves the pages gains anything from Irenaxis.
+
+Check 28 holds this rule on every page.
 
 ## Time
 
