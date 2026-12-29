@@ -137,5 +137,10 @@ const chOk = (ja, en) => ['第 1702 条', '第 1705 条', '第 1707 条', '第 2
 ok('the days page gives the Chuuk law as read, sections 1702, 1705 and 1707 and FSM Code Title 26 section 401, in both languages, with the source (and a broken copy is refused)',
   chOk(pages['days.ja.md'], pages['days.en.md']) && !chOk(pages['days.ja.md'].replace('第 1707 条', '第 17 条'), pages['days.en.md']));
 
+/* 19. The operator's name in the footer: in Japanese on the Japanese pages, in Latin letters on the English pages. */
+const nameOk = (f, h) => h.includes(f.endsWith('.ja.html') ? '運営：根本卓哉（' : 'Run by Takuya Nemoto (');
+ok('every footer names the operator in the language of its page (and a broken copy is refused)',
+  built.every((f) => nameOk(f, read('site', f))) && !nameOk('x.ja.html', '運営：Takuya Nemoto（'));
+
 console.log('\n' + (fails.length ? `${pass} passed, ${fails.length} failed.\n` + fails.map((f) => '  - ' + f).join('\n') : `${pass} checks passed.`));
 process.exit(fails.length ? 1 : 0);

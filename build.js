@@ -103,7 +103,7 @@ ${STYLE}
 ${draft}${body}
 </main>
 <footer><div class="wrap">
-<p>${ja ? `運営：${esc(SITE.operator)}（<a href="https://orcid.org/${SITE.orcid}">ORCID ${SITE.orcid}</a>）。任意団体で、法人格はありません。金銭も寄付も受け取りません。` : `Run by ${esc(SITE.operator)} (<a href="https://orcid.org/${SITE.orcid}">ORCID ${SITE.orcid}</a>). An unincorporated association with no legal personality. It accepts no money and no donations.`}</p>
+<p>${ja ? `運営：${esc(SITE.operatorJa || SITE.operator)}（<a href="https://orcid.org/${SITE.orcid}">ORCID ${SITE.orcid}</a>）。任意団体で、法人格はありません。金銭も寄付も受け取りません。` : `Run by ${esc(SITE.operator)} (<a href="https://orcid.org/${SITE.orcid}">ORCID ${SITE.orcid}</a>). An unincorporated association with no legal personality. It accepts no money and no donations.`}</p>
 <p>${ja ? 'Claude Code（Anthropic）を使って書いています。開示であって推薦ではなく、Claude は著者ではありません。文は CC BY 4.0、実装は MIT。' : 'Written with Claude Code (Anthropic), as a disclosure, not an endorsement; Claude is not an author. Text CC BY 4.0, code MIT.'}</p>
 <p>${[['mission', '理念・声明', 'Statement of Purpose'], ['policy', '方針', 'Policy'], ['governance', '運営の決まり', 'Governance'], ['terms', '利用規約', 'Terms of Use'], ['privacy', '個人情報', 'Privacy'], ['takedown', '訂正と削除', 'Corrections and removal'], ['disclaimer', '免責事項', 'Disclaimer'], ['changes', '変更の告知', 'Changes'], ['contact', '連絡先', 'Contact']].map(([n, j, e]) => `<a href="./${file(n, lang)}">${ja ? j : e}</a>`).join(' · ')}</p>
 <p>${ja ? '更新：不定期（史料を確かめるたびに加えます。頁と条文は毎週、機械で確かめています）。最終更新' : 'Updates: irregular (a record is added whenever it has been checked; the pages and the articles of law are checked by machine every week). Last updated'}${ja ? '：' : ': '}<time datetime="${SITE.updated}">${SITE.updated}</time></p>
