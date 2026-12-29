@@ -1,8 +1,8 @@
 # Irenaxis
 
-Records and remembrance of seafarers lost in war
+Records and remembrance of the Aikoku Maru and Truk
 
-Irenaxis is a citizens' group (an unincorporated association) run by one person, for the records and remembrance of seafarers who died in war. It has no legal personality and no consultative status with the United Nations.
+Irenaxis is a citizens' group (an unincorporated association) run by one person, for the records and remembrance of the auxiliary cruiser Aikoku Maru, sunk in the air raid on Truk, and of those who died in her. It has no legal personality and no consultative status with the United Nations.
 
 The name joins eirēnē, Greek for peace, and axis.
 

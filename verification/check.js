@@ -142,5 +142,13 @@ const nameOk = (f, h) => h.includes(f.endsWith('.ja.html') ? '運営：根本卓
 ok('every footer names the operator in the language of its page (and a broken copy is refused)',
   built.every((f) => nameOk(f, read('site', f))) && !nameOk('x.ja.html', '運営：Takuya Nemoto（'));
 
+/* 20. 2026-12-29: the subtitle names the Aikoku Maru and Truk, so as not to be confused with the public interest foundation that
+ * holds the ceremony at Kannonzaki. No page or README uses the old subtitle; the ceremony keeps its own name. */
+const subOk = (site, all, readme) => site.subtitle.ja === '愛国丸とトラック島の記録と追悼' && site.subtitle.en === 'Records and remembrance of the Aikoku Maru and Truk'
+  && !/戦没船員/.test(all + readme) && !/seafarers (lost|who died) in war(?! and in the line of duty)/i.test(all + readme);
+const noChanges = Object.fromEntries(Object.entries(pages).filter(([k]) => !k.startsWith('changes.')));
+ok('the subtitle names the Aikoku Maru and Truk, and no page but the notices of changes uses the old subtitle (and a broken copy is refused)',
+  subOk(SITE, all(noChanges), read('README.md')) && !subOk(SITE, all(noChanges) + '戦没船員の記録', read('README.md')));
+
 console.log('\n' + (fails.length ? `${pass} passed, ${fails.length} failed.\n` + fails.map((f) => '  - ' + f).join('\n') : `${pass} checks passed.`));
 process.exit(fails.length ? 1 : 0);
