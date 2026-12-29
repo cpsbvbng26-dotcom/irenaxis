@@ -17,7 +17,7 @@ const all = (p) => Object.values(p).join('\n');
 
 /* 1. Every page exists in both languages, and the build writes them all. */
 require('../build.js').build();
-const built = fs.readdirSync(path.join(ROOT, 'site')).filter((f) => f.endsWith('.html'));
+const built = fs.readdirSync(path.join(ROOT, 'site')).filter((f) => f.endsWith('.html') && f !== '404.html');
 ok('every page is written in Japanese and in English, and the build writes ' + SITE.pages.length * 2 + ' pages', built.length === SITE.pages.length * 2);
 
 /* 2. Words that are not used. Self-titles (rule 6): 代表, 平和活動家, 著述家, and their English. A family member other than the
@@ -37,9 +37,14 @@ const brokenBanned = BANNED.map(([w]) => w).filter((w, i) => bannedIn({ x: ['代
 ok('no page uses a self-title, names a living relative or the association of the bereaved, writes 愛國丸 or asks for money (and each of 7 broken words is caught)', found.length === 0 && brokenBanned.length === 0, found.join(',') + ' / ' + brokenBanned.join(','));
 
 /* 3. No image of a source (rule 11): no <img>, no image file, and no link to an image. */
-const imgs = (html) => /<img\b|\.(png|jpe?g|gif|webp|tiff?)(["')\s]|$)/i.test(html);
+/* The only image files are the site's own: the logo as favicon.svg and the card for sharing, og.png, which shows only the
+ * logo and the name. No page has an <img>, and no page links to any other image. */
+const OWN = ['favicon.svg', 'og.png'];
+const imgs = (html) => /<img\b/i.test(html) || [...html.matchAll(/(?:href|src|content)="([^"]+\.(?:png|jpe?g|gif|webp|tiff?|svg))"/gi)].some((m) => !OWN.some((o) => m[1].endsWith('/' + o) || m[1] === './' + o));
 const siteHtml = built.map((f) => read('site', f)).join('\n');
-ok('the site has no image and links to none (and a broken copy is caught)', !imgs(siteHtml) && !fs.readdirSync(path.join(ROOT, 'site')).some((f) => /\.(png|jpe?g|gif|webp|tiff?)$/i.test(f)) && imgs(siteHtml + '<img src="x.png">'));
+const imageFiles = fs.readdirSync(path.join(ROOT, 'site'), { recursive: true }).filter((f) => /\.(png|jpe?g|gif|webp|tiff?|svg)$/i.test(f));
+ok('the only images are the site\'s own logo and sharing card, no page has an <img>, and none links to another image (and two broken copies are caught)',
+  !imgs(siteHtml) && JSON.stringify(imageFiles.sort()) === JSON.stringify(OWN.slice().sort()) && imgs(siteHtml + '<img src="x.png">') && imgs(siteHtml + '<a href="https://example.org/a.jpg">'));
 
 /* 4. The facts of the record, the same in both languages: one confirmed source, its date and reference code, and what is handed down. */
 const factsOk = (ja, en) => ja.includes('1943 年 9 月 11 日の海軍公報') && ja.includes('C12070491000') && ja.includes('10.5281/zenodo.22055709') && ja.includes('史料ではまだ確かめていません')
@@ -71,7 +76,7 @@ ok('while unpublished, every page is marked as a draft and noindex, and robots.t
 
 /* 8. No form, no script, nothing loaded from elsewhere, and every internal link resolves. */
 const links = [...siteHtml.matchAll(/href="\.\/([^"#]+)"/g)].map((m) => m[1]);
-ok('no page has a form or a script, and every internal link resolves', !/<form\b|<script\b/i.test(siteHtml) && links.every((l) => fs.existsSync(path.join(ROOT, 'site', l))), links.filter((l) => !fs.existsSync(path.join(ROOT, 'site', l))).join(','));
+ok('no page has a form or a script that runs (the only script element is the JSON-LD data of the top pages), and every internal link resolves', !/<form\b/i.test(siteHtml) && !/<script(?! type="application\/ld\+json">)/i.test(siteHtml) && links.every((l) => fs.existsSync(path.join(ROOT, 'site', l))), links.filter((l) => !fs.existsSync(path.join(ROOT, 'site', l))).join(','));
 
 /* 9. The disclosure of the language model, and Claude is not an author, on the policy page and in every footer. */
 ok('the use of Claude Code is disclosed on the policy page and in every footer, and Claude is not an author',
@@ -149,6 +154,61 @@ const subOk = (site, all, readme) => site.subtitle.ja === '愛国丸とトラッ
 const noChanges = Object.fromEntries(Object.entries(pages).filter(([k]) => !k.startsWith('changes.')));
 ok('the subtitle names the Aikoku Maru and Truk, and no page but the notices of changes uses the old subtitle (and a broken copy is refused)',
   subOk(SITE, all(noChanges), read('README.md')) && !subOk(SITE, all(noChanges) + '戦没船員の記録', read('README.md')));
+
+/* 21. Contrast: every pair of text and background in both schemes reaches 4.5 to 1 (WCAG 2.2 AA for body text). */
+const B = require('../build.js');
+const lum = (hex) => { const v = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const pairs = (p) => ['fg', 'muted', 'accent'].flatMap((t) => ['bg', 'card', 'band'].map((g) => ratio(p[t], p[g])));
+const lowest = Math.min(...pairs(B.PALETTE.light), ...pairs(B.PALETTE.dark));
+ok('every text colour reaches 4.5 to 1 on every background, in the light and the dark scheme (lowest ' + lowest.toFixed(2) + '; and a broken colour is refused)',
+  lowest >= 4.5 && Math.min(...pairs(Object.assign({}, B.PALETTE.light, { muted: '#a0a0a0' }))) < 4.5);
+
+/* 22. The numbers that the annual report gives are counted again here: pages, confirmed entries, checks and watched articles. */
+const C = B.counts();
+const selfChecks = (read('verification', 'check.js').match(/^\s*ok\(/gm) || []).length;
+const repOk = (ja, en) => ja.includes(`日本語と英語で ${C.pageCount} 頁`) && ja.includes(`記載は ${C.confirmedCount} 件`) && ja.includes(`検査は ${C.checkCount} 件`) && ja.includes(`条文 ${C.statuteCount} 条`)
+  && en.includes(`${C.pageCount} pages are published`) && en.includes(`${C.checkCount} checks run`) && en.includes(`${C.statuteCount} articles of law`)
+  && ja.includes('| 収入 | 0 円 |') && ja.includes('| 支出 | 0 円 |') && en.includes('| Income | 0 yen |') && en.includes('| Expenditure | 0 yen |');
+const repJa = B.fill(pages['report.ja.md'], 'ja'), repEn = B.fill(pages['report.en.md'], 'en');
+ok('the annual report gives the pages (' + C.pageCount + '), confirmed entries (' + C.confirmedCount + '), checks (' + C.checkCount + ') and watched articles (' + C.statuteCount + ') as counted, and accounts of 0 yen (and a broken copy is refused)',
+  C.checkCount === selfChecks && C.pageCount === built.length && C.statuteCount === ST.statutes.length && repOk(repJa, repEn) && !repOk(repJa.replace('| 収入 | 0 円 |', '| 収入 | 1,000 円 |'), repEn));
+
+/* 23. The constitution: ten articles and a supplementary provision, in both languages, with the form, the accounts and dissolution. */
+const conOk = (ja, en) => [...Array(10)].every((_, i) => ja.includes(`## 第 ${i + 1} 条`) && en.includes(`## Article ${i + 1} `)) && ja.includes('## 附則') && en.includes('## Supplementary provision')
+  && ja.includes('法人格の無い任意団体（市民団体）') && ja.includes('収入も支出もありません') && ja.includes('30 日以上前') && en.includes('no income and no expenditure');
+ok('the constitution has ten articles and a supplementary provision in both languages, with the form, the accounts and dissolution (and a broken copy is refused)',
+  conOk(pages['constitution.ja.md'], pages['constitution.en.md']) && !conOk(pages['constitution.ja.md'].replace('## 第 7 条', '## 第七条'), pages['constitution.en.md']));
+
+/* 24. The feed, llms.txt and the JSON-LD: the feed has one entry per news item; llms.txt names every page; the JSON-LD names the
+ * founder by ORCID and claims nothing that the pages do not. */
+const feedXml = read('site', 'feed.xml'), llmsTxt = read('site', 'llms.txt'), newsJson = JSON.parse(read('data', 'news.json'));
+const ld = JSON.parse((/<script type="application\/ld\+json">([^<]*)<\/script>/.exec(read('site', 'index.html')) || [, '{}'])[1]);
+const outOk = (fx, lt, l) => (fx.match(/<entry>/g) || []).length === newsJson.length && SITE.pages.every((p) => lt.includes('(' + (p === 'index' ? SITE.baseUrl : SITE.baseUrl + p + '.html') + ')'))
+  && l['@type'] === 'Organization' && l.founder && l.founder.sameAs === 'https://orcid.org/' + SITE.orcid && !('nonprofitStatus' in l) && !/international/i.test(JSON.stringify(l));
+ok('the feed has one entry per news item (' + newsJson.length + '), llms.txt names every page, and the JSON-LD names the founder by ORCID and claims no status (and a broken copy is refused)',
+  outOk(feedXml, llmsTxt, ld) && !outOk(feedXml, llmsTxt, Object.assign({}, ld, { nonprofitStatus: 'Nonprofit501c3' })));
+
+/* 25. The legal sections added for the full site: sending information outside (Telecommunications Business Act 27-12), copyright and
+ * quotation (Copyright Act 13 and 32), the reputation of the dead (Penal Code 230(2)), and a page with every watched article in full. */
+const legOk = (p, stHtml) => p['privacy.ja.md'].includes('電気通信事業法 第 27 条の 12') && p['privacy.en.md'].includes('Article 27-12')
+  && p['terms.ja.md'].includes('著作権法 第 32 条') && p['terms.ja.md'].includes('著作権法 第 13 条') && p['terms.en.md'].includes('Article 32 of Japan\'s Copyright Act')
+  && p['takedown.ja.md'].includes('刑法 第 230 条第 2 項') && p['takedown.en.md'].includes('Article 230(2)')
+  && ST.statutes.every((e) => stHtml.includes(e.title + ' ' + e.label) && stHtml.includes(esc(STT[stKey(e)]).slice(0, 40)));
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+ok('the privacy policy covers sending information outside, the terms cover copyright and quotation, corrections cover the reputation of the dead, and the statutes page gives every watched article in full (' + ST.statutes.length + '; and a broken copy is refused)',
+  legOk(pages, read('site', 'statutes.ja.html')) && !legOk(Object.assign({}, pages, { 'terms.ja.md': pages['terms.ja.md'].replace('著作権法 第 32 条', '') }), read('site', 'statutes.ja.html')));
+
+/* 26. Every page has the skip link, the logo with its name, the main navigation and the language switch. */
+const frameOk = (f, h) => h.includes('<a class="skip" href="#main">') && h.includes('role="img" aria-label="Irenaxis"') && h.includes('<nav class="main"') && h.includes(`href="./${f.endsWith('.ja.html') ? f.replace('.ja.html', '.html') : f.replace('.html', '.ja.html')}"`);
+ok('every page has the skip link, the logo with its name, the main navigation and the link to the other language (and a broken copy is refused)',
+  built.every((f) => frameOk(f, read('site', f))) && !frameOk('x.html', '<nav class="main">'));
+
+/* 27. The style is allowed by the page's own Content-Security-Policy: the hash in the policy is the SHA-256 of the exact text
+ * inside <style>. Until 2026-12-29 it was computed without the newlines around the text, and browsers refused the style. */
+const cspOk = (h) => { const m = /style-src 'sha256-([^']+)'/.exec(h); const s = /<style>([\s\S]*?)<\/style>/.exec(h); return !!(m && s) && require('crypto').createHash('sha256').update(s[1]).digest('base64') === m[1]; };
+ok('on every page, the style hash in the Content-Security-Policy matches the exact text of the style element (and a broken copy is refused)',
+  built.every((f) => cspOk(read('site', f))) && !cspOk(read('site', 'index.html').replace('<style>\n', '<style>')));
 
 console.log('\n' + (fails.length ? `${pass} passed, ${fails.length} failed.\n` + fails.map((f) => '  - ' + f).join('\n') : `${pass} checks passed.`));
 process.exit(fails.length ? 1 : 0);
