@@ -4,7 +4,7 @@ In force from {{published}}. The Japanese text applies; the English text is a tr
 
 ## What Irenaxis provides
 
-Irenaxis publishes, free of charge, pages on the records and remembrance of seafarers lost in war. Reading needs no registration. There is no form and there are no members.
+Irenaxis publishes, free of charge, pages on the records and remembrance of the Aikoku Maru and Truk. Reading needs no registration. There is no form and there are no members.
 
 ## What readers may do
 

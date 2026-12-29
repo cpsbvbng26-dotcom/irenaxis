@@ -4,9 +4,9 @@ This page says why Irenaxis is run, and what this statement is and is not. The J
 
 ## Article 1 (Purpose)
 
-Irenaxis is a place to keep, from the sources, the records of seafarers who died in war, and to remember them.
+Irenaxis is a place to keep, from the sources, the records of the auxiliary cruiser Aikoku Maru, sunk in the air raid on Truk, and of those who died in her, and to remember them.
 
-Requisitioned ships that were sunk, and the seafarers who died in them, are spoken of less often than the dead of the army and the navy. For each of them, Irenaxis confirms what the sources can confirm, and says plainly what they cannot.
+The Aikoku Maru was a ship of Osaka Shosen, requisitioned and made an auxiliary cruiser. For each of those who died in her, Irenaxis confirms what the sources can confirm, and says plainly what they cannot. The first is the operator's great-grandfather, Otani Tsune.
 
 ## Article 2 (What this statement is)
 
