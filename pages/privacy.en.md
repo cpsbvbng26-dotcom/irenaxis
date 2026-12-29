@@ -14,6 +14,14 @@ The pages collect no personal data of their readers. They use no cookies and no 
 
 The pages are served by Vercel. To deliver a page, Vercel processes each request, including the IP address, under its own privacy policy. Irenaxis has not turned on Vercel's analytics, and counts no views.
 
+## Sending information outside
+
+Article 27-12 of Japan's Telecommunications Business Act asks that users be told when their information is sent outside. Irenaxis charges nothing and earns nothing, so the operator considers that it runs no telecommunications business. It is treated as if the Article applied all the same.
+
+The pages have no script and no tag that sends information about a reader to anyone. The only request a page makes a browser send is for the site's own logo (favicon.svg). What is sent is what any browser sends (the IP address, the name of the browser and the address asked for). It is received by the operator and by Vercel, which serves the site. The purpose is to show the logo on the page. When a page is shared, the service it is shared to may fetch the card image (og.png); that service then handles the request under its own policy.
+
+After pages are published or changed, the search engines that take IndexNow are told only the addresses of the pages. No information about readers is sent.
+
 ## Email
 
 The name, address and content of an email to the operator are used only for this purpose:

@@ -17,6 +17,7 @@ Irenaxis is run by one person, the operator. There are no members, no officers a
 
 - Every change to the pages runs fixed checks in GitHub Actions. The checks use no language model; they only count, compare and look for set words.
 - Each time, the checks also make sure that they refuse copies broken on purpose.
+- On every change to main and every week, the site that is served is compared with the build, byte for byte. After a change, IndexNow is told the addresses of the pages.
 - Every week, the pages are built and checked again, and the articles of law that the legal review relies on are fetched from e-Gov and compared with the recorded values. A difference opens a notice in the repository.
 
 ## Time

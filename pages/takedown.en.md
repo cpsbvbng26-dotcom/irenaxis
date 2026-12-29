@@ -13,6 +13,8 @@ The following can be asked for, by email to the address on the operator's ORCID 
 
 A request says which passage on which page, and why. No name is ever published.
 
+Article 230(2) of Japan's Penal Code punishes harming the reputation of a dead person by false facts. A request reporting something untrue about a dead person is handled against the sources.
+
 ## How it is handled
 
 - The operator aims to answer within 7 days.
