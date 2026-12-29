@@ -14,15 +14,23 @@
     "record",
     "sources",
     "days",
+    "news",
+    "history",
     "mission",
-    "policy",
+    "constitution",
     "governance",
+    "report",
+    "policy",
     "terms",
     "privacy",
     "takedown",
     "disclaimer",
     "changes",
+    "statutes",
+    "faq",
+    "accessibility",
     "contact"
   ],
-  "operatorJa": "根本卓哉"
+  "operatorJa": "根本卓哉",
+  "indexnowKey": "72b6de6ce5e4955b30b8c0eb95d28918"
 }
