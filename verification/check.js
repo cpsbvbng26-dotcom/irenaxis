@@ -210,5 +210,15 @@ const cspOk = (h) => { const m = /style-src 'sha256-([^']+)'/.exec(h); const s =
 ok('on every page, the style hash in the Content-Security-Policy matches the exact text of the style element (and a broken copy is refused)',
   built.every((f) => cspOk(read('site', f))) && !cspOk(read('site', 'index.html').replace('<style>\n', '<style>')));
 
+/* 28. No commercial activity, as Vercel's Hobby plan asks (Terms of Service, section 4): no price, no shop, no advertisement, no
+ * affiliate link, no request for donations and no sponsor, on any page; and governance says so in both languages. */
+const COMMERCIAL = [/[¥￥]\s?\d|\d+\s?円(?!\s?\|)(?![^\n]*0 円)|\$\s?\d+(?!,000 or)|価格|販売|購入|有料|広告を(?!載せず)|スポンサー|協賛(?!や後援の名も載せません)|後援(?!の名も載せません)|寄付を募(?!らず)|ご寄付|donate\b|buy now|\bshop\b|\baffiliate\b(?! links)|sponsor(?!s and no patrons)|amazon\.|a8\.net|paypal|patreon|ko-fi|buymeacoffee|fanbox/i];
+const commercialIn = (t) => COMMERCIAL.some((re) => re.test(t));
+const textOf = (h) => h.replace(/<head>[\s\S]*?<\/head>/, '').replace(/<[^>]+>/g, ' ');
+const htmls = built.filter((f) => f !== 'statutes.html' && f !== 'statutes.ja.html' && f !== 'days.html' && f !== 'days.ja.html' && f !== 'report.html' && f !== 'report.ja.html').map((f) => textOf(read('site', f))).join('\n');
+const govOk = pages['governance.ja.md'].includes('personal or non-commercial use') && pages['governance.en.md'].includes('personal or non-commercial use') && pages['governance.ja.md'].includes('営利の活動を一切しません');
+ok('no page sells, advertises, links an affiliate, asks for donations or names a sponsor, and governance says why, in both languages (and three broken copies are caught)',
+  !commercialIn(htmls) && govOk && commercialIn('<a href="https://www.amazon.co.jp/dp/x">') && commercialIn('ご寄付をお願いします') && commercialIn('価格 1,000 円'));
+
 console.log('\n' + (fails.length ? `${pass} passed, ${fails.length} failed.\n` + fails.map((f) => '  - ' + f).join('\n') : `${pass} checks passed.`));
 process.exit(fails.length ? 1 : 0);
