@@ -158,7 +158,91 @@
       "label": "第 11 条",
       "title": "戦没者の遺骨収集の推進に関する法律",
       "sha256": "0112df41251268d8dfe06ec7d40459e0d113ceaa6678bf2384577d8201fe3f2b"
+    },
+    {
+      "law_id": "334AC0000000127",
+      "article": "2",
+      "label": "第 2 条",
+      "title": "商標法",
+      "sha256": "b06ac9f823b9df067b259bc34d5bd65cd9dbaf7951229e61ed307696286dfe14"
+    },
+    {
+      "law_id": "334AC0000000127",
+      "article": "73",
+      "label": "第 73 条",
+      "title": "商標法",
+      "sha256": "323b77e23f24da29dc1864ae4eaa34dc18dd249cb3ff3c486ba0dd7436863423"
+    },
+    {
+      "law_id": "334AC0000000127",
+      "article": "74",
+      "label": "第 74 条",
+      "title": "商標法",
+      "sha256": "cb097a8ba74e6a6a06bff26dffe21f2a49543227f279e733963f40459f46b899"
+    },
+    {
+      "law_id": "415AC0000000057",
+      "article": "23",
+      "label": "第 23 条",
+      "title": "個人情報の保護に関する法律",
+      "sha256": "2519435ab1b7e3cd8444f512ae690c26c24fc777dd06c927f7512a416a899121"
+    },
+    {
+      "law_id": "415AC0000000057",
+      "article": "26",
+      "label": "第 26 条",
+      "title": "個人情報の保護に関する法律",
+      "sha256": "0041eb921b70c7b6f0581b376ec5f34971c961d4fec04eb4806a6de3fde85ced"
+    },
+    {
+      "law_id": "415AC0000000057",
+      "article": "27",
+      "label": "第 27 条",
+      "title": "個人情報の保護に関する法律",
+      "sha256": "29d30b77da9902b1f11723cf336ce06a6a320b2484da90b22c7d0498c44634d6"
+    },
+    {
+      "law_id": "415AC0000000057",
+      "article": "28",
+      "label": "第 28 条",
+      "title": "個人情報の保護に関する法律",
+      "sha256": "2abf2c3f010636a58acd0d8575edff6e95a02ca86aa6e7b210cc99bd8f6d2589"
+    },
+    {
+      "law_id": "140AC0000000045",
+      "article": "231",
+      "label": "第 231 条",
+      "title": "刑法",
+      "sha256": "43c0460175dccc5f1568a8253f84eec695ea817debccdd178efa15423d47ab30"
+    },
+    {
+      "law_id": "140AC0000000045",
+      "article": "246",
+      "label": "第 246 条",
+      "title": "刑法",
+      "sha256": "c6d81bcc7c9d263285c2b04d7b2406408d8aa68765c04ceb95c3498103b1cf37"
+    },
+    {
+      "law_id": "337AC0000000134",
+      "article": "5",
+      "label": "第 5 条",
+      "title": "不当景品類及び不当表示防止法",
+      "sha256": "b92deb21db663911d5107867a0c058089c2c6eb82b35c57e9b6bd618ed2643f9"
+    },
+    {
+      "law_id": "345AC0000000048",
+      "article": "21",
+      "label": "第 21 条",
+      "title": "著作権法",
+      "sha256": "a85d04f2fd20d7867d5579bee40676b13405c58ea7fd7eb27f1e7a5a03bda100"
+    },
+    {
+      "law_id": "345AC0000000048",
+      "article": "23",
+      "label": "第 23 条",
+      "title": "著作権法",
+      "sha256": "19115b17dd39ed798e38527833b8743d4c40b3f8985fb8a4a9a8ced667e45718"
     }
   ],
-  "recorded": "2026-12-29"
+  "recorded": "2026-12-30"
 }
