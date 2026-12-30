@@ -110,12 +110,13 @@ const logoSvg = (label) => `<svg viewBox="0 0 64 64" role="img" aria-label="${es
 const FAVICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#24505f"/><g fill="none" stroke="#f7f5f0" stroke-width="3.5" stroke-linecap="round">${LOGO_PATHS}</g></svg>\n`;
 
 const NAV = [['record', '大谷恒の記録', 'The record'], ['sources', '史料の所在', 'Sources'], ['days', '手を合わせる日', 'Days'], ['news', 'お知らせ', 'News'], ['mission', '理念', 'Purpose'], ['constitution', '会則', 'Constitution'], ['report', '年次報告', 'Report']];
-const FOOT = [['history', '沿革と名前', 'History'], ['statutes', '法令の本文', 'Statutes'], ['governance', '運営の決まり', 'Governance'], ['policy', '方針', 'Policy'], ['terms', '利用規約', 'Terms of Use'], ['privacy', '個人情報', 'Privacy'], ['takedown', '訂正と削除', 'Corrections and removal'], ['disclaimer', '免責事項', 'Disclaimer'], ['changes', '変更の告知', 'Changes'], ['faq', 'よくある質問', 'FAQ'], ['accessibility', 'アクセシビリティ', 'Accessibility'], ['contact', '連絡先', 'Contact']];
+const FOOT = [['history', '沿革と名前', 'History'], ['statutes', '法令の本文', 'Statutes'], ['governance', '運営の決まり', 'Governance'], ['policy', '方針', 'Policy'], ['terms', '利用規約', 'Terms of Use'], ['privacy', '個人情報', 'Privacy'], ['takedown', '訂正と削除', 'Corrections and removal'], ['disclaimer', '免責事項', 'Disclaimer'], ['design', 'デザインと名前', 'Design and name'], ['automation', '自動で動く手順', 'What runs by itself'], ['changes', '変更の告知', 'Changes'], ['faq', 'よくある質問', 'FAQ'], ['accessibility', 'アクセシビリティ', 'Accessibility'], ['contact', '連絡先', 'Contact']];
 const file = (n, l) => (l === 'ja' ? `${n}.ja.html` : `${n}.html`);
 const url = (n, l) => SITE.baseUrl + (n === 'index' && l === 'en' ? '' : file(n, l));
 
 const ST = JSON.parse(fs.readFileSync(path.join(ROOT, 'verification', 'statutes.json'), 'utf8'));
 const STT = JSON.parse(fs.readFileSync(path.join(ROOT, 'verification', 'statutes-texts.json'), 'utf8'));
+const NAMES = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'names.json'), 'utf8'));
 const NEWS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'news.json'), 'utf8'));
 
 /* JSON-LD for the top pages: an organization with its founder, as the pages say. No claim beyond them. */
@@ -213,6 +214,7 @@ function fill(src, lang) {
     .replace(/\{\{(pageCount|checkCount|statuteCount|confirmedCount)\}\}/g, (m, k) => String(c[k]))
     .replace(/\{\{statutesRecorded\}\}/g, ST.recorded || '')
     .replace(/\{\{statutes\}\}/g, ST.statutes.map((e) => `## ${e.title} ${e.label}\n\n${STT[e.law_id + ':' + e.article + (e.items ? ':' + e.items.join(',') : '')]}\n\nhttps://laws.e-gov.go.jp/law/${e.law_id}`).join('\n\n'))
+    .replace(/\{\{nameCount\}\}/g, String(NAMES.length)).replace(/\{\{names\}\}/g, NAMES.join(lang === 'ja' ? '、' : ', '))
     .replace(/\{\{fact\}\}/g, factBox(lang)).replace(/\{\{subtitle\}\}/g, `<p class="subtitle">${esc(SITE.subtitle[lang])}</p>`);
 }
 
