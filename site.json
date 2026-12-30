@@ -8,7 +8,7 @@
   "published": "2026-12-29",
   "operator": "Takuya Nemoto",
   "orcid": "0009-0000-1406-0547",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "pages": [
     "index",
     "record",
@@ -25,6 +25,8 @@
     "privacy",
     "takedown",
     "disclaimer",
+    "design",
+    "automation",
     "changes",
     "statutes",
     "faq",

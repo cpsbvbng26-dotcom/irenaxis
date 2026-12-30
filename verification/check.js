@@ -212,13 +212,56 @@ ok('on every page, the style hash in the Content-Security-Policy matches the exa
 
 /* 28. No commercial activity, as Vercel's Hobby plan asks (Terms of Service, section 4): no price, no shop, no advertisement, no
  * affiliate link, no request for donations and no sponsor, on any page; and governance says so in both languages. */
-const COMMERCIAL = [/[¥￥]\s?\d|\d+\s?円(?!\s?\|)(?![^\n]*0 円)|\$\s?\d+(?!,000 or)|価格|販売|購入|有料|広告を(?!載せず)|スポンサー|協賛(?!や後援の名も載せません)|後援(?!の名も載せません)|寄付を募(?!らず)|ご寄付|donate\b|buy now|\bshop\b|\baffiliate\b(?! links)|sponsor(?!s and no patrons)|amazon\.|a8\.net|paypal|patreon|ko-fi|buymeacoffee|fanbox/i];
+const COMMERCIAL = [/[¥￥]\s?\d|\d+\s?円(?!\s?\|)(?![^\n]*0 円)|\$\s?\d+(?!,000 or)|価格|販売|購入|有料|広告を(?!載せず)|スポンサー|協賛(?!や後援の名も載せません|・推薦を意味しません)|後援(?!の名も載せません)|寄付を募(?!らず)|ご寄付|donate\b|buy now|\bshop\b|\baffiliate\b(?! links)|sponsor(?!s and no patrons|ship or endorsement)|amazon\.|a8\.net|paypal|patreon|ko-fi|buymeacoffee|fanbox/i];
 const commercialIn = (t) => COMMERCIAL.some((re) => re.test(t));
 const textOf = (h) => h.replace(/<head>[\s\S]*?<\/head>/, '').replace(/<[^>]+>/g, ' ');
 const htmls = built.filter((f) => f !== 'statutes.html' && f !== 'statutes.ja.html' && f !== 'days.html' && f !== 'days.ja.html' && f !== 'report.html' && f !== 'report.ja.html').map((f) => textOf(read('site', f))).join('\n');
 const govOk = pages['governance.ja.md'].includes('personal or non-commercial use') && pages['governance.en.md'].includes('personal or non-commercial use') && pages['governance.ja.md'].includes('営利の活動を一切しません');
 ok('no page sells, advertises, links an affiliate, asks for donations or names a sponsor, and governance says why, in both languages (and three broken copies are caught)',
   !commercialIn(htmls) && govOk && commercialIn('<a href="https://www.amazon.co.jp/dp/x">') && commercialIn('ご寄付をお願いします') && commercialIn('価格 1,000 円'));
+
+/* 29. The disclaimer has the sections of Sophaxis's that fit Irenaxis, in both languages: records and transcriptions, no affiliation,
+ * names and trademarks (the names and marks, how they are used, the search record, others' names, no registration marks, when a
+ * notice comes), the language model and the translation. */
+const DJ = ['## 記録と翻刻', '## 提携していないこと', '## 名称と商標', '### Irenaxis の名と印', '### 使い方', '### 調べた記録', '### ほかの名', '### 登録の表示を付けないこと', '### 知らせが来たとき', '## 言語モデル', '## 訳'];
+const DE = ['## Records and transcriptions', '## No affiliation', '## Names and trademarks', '### The names and marks of Irenaxis', '### How the names are used', '### The search record', "### Others' names", '### No registration marks', '### When a notice comes', '## Language model', '## Translation'];
+const discOk = (ja, en) => DJ.every((h) => ja.includes(h)) && DE.every((h) => en.includes(h));
+ok('the disclaimer has all ' + DJ.length + ' sections in both languages (and a broken copy is refused)',
+  discOk(pages['disclaimer.ja.md'], pages['disclaimer.en.md']) && !discOk(pages['disclaimer.ja.md'].replace('### 調べた記録', '### 記録'), pages['disclaimer.en.md']));
+
+/* 30. The names: the four names and marks of Irenaxis, with their day, and the two image files exist; every name in data/names.json is
+ * used on the pages, and the count that the disclaimer gives is the length of that list. */
+const NAMES = JSON.parse(read('data', 'names.json'));
+const pageText = Object.entries(pages).filter(([k]) => !k.startsWith('disclaimer.')).map(([, v]) => v).join('\n') + read('site', 'disclaimer.ja.html');
+const namesOk = (list, dja, den) => list.every((n) => pageText.includes(n)) && dja.includes(`次の **${list.length}** のサービス`) && den.includes(`these **${list.length}** services`)
+  && ['名 Irenaxis：2026-12-29', '読み イレナクシス：2026-12-29', 'ロゴ（favicon.svg）：2026-12-29', '（og.png）：2026-12-29'].every((x) => dja.includes(x)) && dja.includes('次の **4** つの名と印')
+  && ['favicon.svg', 'og.png'].every((x) => fs.existsSync(path.join(ROOT, 'site', x)));
+const dJaF = B.fill(pages['disclaimer.ja.md'], 'ja'), dEnF = B.fill(pages['disclaimer.en.md'], 'en');
+ok('the disclaimer lists the 4 names and marks of Irenaxis with their day, and others\' names (' + NAMES.length + '), each used on the pages and counted as given (and two broken copies are refused)',
+  namesOk(NAMES, dJaF, dEnF) && !namesOk(NAMES.concat(['Unusedname']), dJaF, dEnF) && !namesOk(NAMES, dJaF.replace('次の **4** つ', '次の **5** つ'), dEnF));
+
+/* 31. The table of acts in the terms: each Japanese article that it names is watched in verification/statutes.json. */
+const LAWS = { '刑法': '140AC0000000045', '民法': '129AC0000000089', '著作権法': '345AC0000000048', '景品表示法': '337AC0000000134' };
+const watched = new Set(ST.statutes.map((e) => e.law_id + ':' + e.article));
+const citedIn = (t) => [...t.matchAll(/(刑法|民法|著作権法|景品表示法) (第 \d+ 条(?:・第 \d+ 条)*)/g)].flatMap((m) => [...m[2].matchAll(/\d+/g)].map((d) => LAWS[m[1]] + ':' + d[0]));
+const tableJa = pages['terms.ja.md'].slice(pages['terms.ja.md'].indexOf('## 規約の外の行為'), pages['terms.ja.md'].indexOf('## 保証しないこと'));
+const cited = citedIn(tableJa);
+ok('every Japanese article named in the table of acts in the terms is watched (' + cited.length + ' citations; and a broken copy is refused)',
+  cited.length >= 8 && cited.every((k) => watched.has(k)) && !citedIn(tableJa + '刑法 第 999 条').every((k) => watched.has(k)));
+
+/* 32. The privacy policy has the matters that the Act asks for: purposes (21), security (23), leaks (26), third parties (27),
+ * third parties abroad (28) and what is published (32), in both languages. */
+const prOk = (ja, en) => ['第 21 条', '第 23 条', '第 26 条', '第 27 条', '第 28 条', '第 32 条'].every((x) => ja.includes(x)) && ['Article 21', 'Article 23', 'Article 26', 'Article 27', 'Article 28', 'Article 32'].every((x) => en.includes(x))
+  && ja.includes('iCloud Mail') && en.includes('iCloud Mail') && ja.includes('個人情報保護委員会にも申し立てられます');
+ok('the privacy policy covers Articles 21, 23, 26, 27, 28 and 32 of the Act, the mail service abroad and complaints, in both languages (and a broken copy is refused)',
+  prOk(pages['privacy.ja.md'], pages['privacy.en.md']) && !prOk(pages['privacy.ja.md'].replace('第 28 条', '第 二十八 条'), pages['privacy.en.md']));
+
+/* 33. The page of what runs by itself lists every workflow in .github/workflows, in both languages, and says that none uses a
+ * language model. */
+const WF = fs.readdirSync(path.join(ROOT, '.github', 'workflows')).filter((f) => f.endsWith('.yml'));
+const autoOk = (ja, en, wf) => wf.every((w) => ja.includes('.github/workflows/' + w) && en.includes('.github/workflows/' + w)) && ja.includes('言語モデルを使いません') && en.includes('uses no language model');
+ok('the page of what runs by itself lists all ' + WF.length + ' workflows in both languages and says none uses a language model (and a broken copy is refused)',
+  autoOk(pages['automation.ja.md'], pages['automation.en.md'], WF) && !autoOk(pages['automation.ja.md'], pages['automation.en.md'], WF.concat(['new.yml'])));
 
 console.log('\n' + (fails.length ? `${pass} passed, ${fails.length} failed.\n` + fails.map((f) => '  - ' + f).join('\n') : `${pass} checks passed.`));
 process.exit(fails.length ? 1 : 0);

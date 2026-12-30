@@ -21,6 +21,8 @@ What the sources establish and what is handed down are written apart. One entry 
 - [privacy](https://irenaxis.vercel.app/privacy.html) / [privacy (ja)](https://irenaxis.vercel.app/privacy.ja.html)
 - [takedown](https://irenaxis.vercel.app/takedown.html) / [takedown (ja)](https://irenaxis.vercel.app/takedown.ja.html)
 - [disclaimer](https://irenaxis.vercel.app/disclaimer.html) / [disclaimer (ja)](https://irenaxis.vercel.app/disclaimer.ja.html)
+- [design](https://irenaxis.vercel.app/design.html) / [design (ja)](https://irenaxis.vercel.app/design.ja.html)
+- [automation](https://irenaxis.vercel.app/automation.html) / [automation (ja)](https://irenaxis.vercel.app/automation.ja.html)
 - [changes](https://irenaxis.vercel.app/changes.html) / [changes (ja)](https://irenaxis.vercel.app/changes.ja.html)
 - [statutes](https://irenaxis.vercel.app/statutes.html) / [statutes (ja)](https://irenaxis.vercel.app/statutes.ja.html)
 - [faq](https://irenaxis.vercel.app/faq.html) / [faq (ja)](https://irenaxis.vercel.app/faq.ja.html)

@@ -8,6 +8,17 @@ The operator, Takuya Nemoto, handles it. The operator's address is not published
 
 Irenaxis applies Japan's Act on the Protection of Personal Information in full, as if its operator were a business operator under that Act.
 
+## Purposes
+
+As Article 21 of Japan's Act on the Protection of Personal Information asks, the purposes are published here. The only personal data that Irenaxis handles are the name, address and content of emails to the operator, used only:
+
+- to answer questions;
+- to answer requests for correction or removal, and requests about personal data;
+- to answer notices from rights holders, and disputes;
+- to answer reports of security issues.
+
+A change of purpose is put in [Notices of changes](./changes.html).
+
 ## What is collected
 
 The pages collect no personal data of their readers. They use no cookies and no analytics, and load nothing from other servers. No page has code or a tag that sends information about a reader to anyone. There is no form and no script.
@@ -32,9 +43,38 @@ The operator reads every email in person. No email is given to a language model.
 
 The content of an email is not published. A correction is kept in the history of the repository without the name of the person who asked. An email is deleted once the matter is closed.
 
+## Provision to third parties, and third parties in foreign countries
+
+Irenaxis does not provide personal data to third parties (Article 27 of the Act), except where the law requires it.
+
+The operator's email is kept in iCloud Mail, provided by Apple Inc. in the United States (the Privacy Policy of Sophaxis, run by the same operator, says the same). Vercel, which serves the pages, is also a company in the United States. These are services the operator uses for its own purposes, not parties to whom Irenaxis provides personal data. Since services abroad still handle personal data, the information that Article 28 of the Act asks for is given here.
+
+- Country: the United States. Japan's Personal Information Protection Commission publishes information on its system (https://www.ppc.go.jp/enforcement/infoprovision/laws/offshore_report_america/). According to it, the United States has no comprehensive law like Japan's Act, but laws by sector and by state.
+- The measures of each company: Apple and Vercel each describe in their privacy statements how they protect personal data. Vercel says it complies with the EU-U.S. Data Privacy Framework.
+
+## Security
+
+Under the headings that Japan's Personal Information Protection Commission uses (Article 23 of the Act):
+
+- Organisation: one person, the operator, handles personal data and answers for it.
+- People: no one else handles personal data for Irenaxis.
+- Physical: Irenaxis has no servers or papers of its own. Emails are kept only in the operator's mailbox, never in the repository or on the site.
+- Technical: the operator's GitHub account, the only one that can change the repository, uses two-factor authentication (a fact the Privacy Policy of Sophaxis also states). The automatic steps hold no key but the token GitHub gives each run, and read no personal data.
+- The external environment: as under "third parties in foreign countries" above.
+
+If a leak is of a kind that the law requires to be reported (Article 26 of the Act), the operator reports it to the Personal Information Protection Commission and tells the people concerned.
+
+## Retention, and automated processing
+
+An email is deleted once the matter is closed. No decision about a person is made by a language model or by a machine alone ([What runs by itself](./automation.html)).
+
 ## People written about
 
 The pages write about Otani Tsune, who is dead, and about dead people named in the sources. The names, addresses and workplaces of living people are not written. Japan's Act protects the information of living individuals; even so, where the record of a dead person contains information about a living person, that part is not written.
+
+## What is published, and complaints
+
+The matters that Article 32 of the Act asks for: the operator, Takuya Nemoto, handles the data, and the address is given on request; the purposes are above; the way to make a request is below. Complaints are also received at the email address on the operator's ORCID record. A complaint can also be made to the Personal Information Protection Commission.
 
 ## Your requests
 
