@@ -22,7 +22,7 @@ Irenaxis は、運営者一人が運営します。会員・役員・委員は�
 
 ## 営利の活動をしないこと
 
-Irenaxis は、Vercel の Hobby プランで配っています。Vercel の利用規約の第 4 条は、Hobby プランを「personal or non-commercial use」に限っています。そのため Irenaxis は、営利の活動を一切しません。
+Irenaxis は、Vercel の Hobby プランで配っています。Vercel の利用規約の第 4 条は、Hobby プランを「personal or non-commercial use」に限っています。この条は「or」で結ばれているので、趣味の範囲を超えて続ける活動でも、営利でなければこのプランに収まると読みます。Irenaxis は、趣味を超えて続ける非営利の活動で、営利の活動を一切しません。
 
 - 料金を取らず、物もサービスも売りません。
 - 広告を載せず、アフィリエイトのリンクも置きません。

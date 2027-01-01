@@ -22,7 +22,7 @@ Irenaxis is run by one person, the operator. There are no members, no officers a
 
 ## No commercial activity
 
-Irenaxis is served on Vercel's Hobby plan. Section 4 of Vercel's Terms of Service limits the Hobby plan to "personal or non-commercial use". Irenaxis therefore carries out no commercial activity at all.
+Irenaxis is served on Vercel's Hobby plan. Section 4 of Vercel's Terms of Service limits the Hobby plan to "personal or non-commercial use". The section joins the two with "or", so an activity that continues beyond a hobby still fits the plan as long as it is non-commercial. Irenaxis is a continuing non-profit activity beyond a hobby, and it carries out no commercial activity at all.
 
 - It charges nothing, and sells no goods and no services.
 - It shows no advertisements, and has no affiliate links.

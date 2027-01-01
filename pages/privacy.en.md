@@ -6,7 +6,7 @@ In force from {{published}}. The Japanese text applies; the English text is a tr
 
 The operator, Takuya Nemoto, handles it. The operator's address is not published. It is given without delay to a person whose personal data Irenaxis holds, on their request.
 
-Irenaxis applies Japan's Act on the Protection of Personal Information in full, as if its operator were a business operator under that Act.
+Irenaxis is a continuing non-profit activity beyond a hobby. The business under Japan's Act on the Protection of Personal Information does not depend on profit, so Irenaxis applies that Act in full, with its operator as a business operator handling personal information under it.
 
 ## Purposes
 
@@ -27,7 +27,7 @@ The pages are served by Vercel. To deliver a page, Vercel processes each request
 
 ## Sending information outside
 
-Article 27-12 of Japan's Telecommunications Business Act asks that users be told when their information is sent outside. Irenaxis charges nothing and earns nothing, so the operator considers that it runs no telecommunications business. It is treated as if the Article applied all the same.
+Article 27-12 of Japan's Telecommunications Business Act asks a telecommunications carrier, or one who runs a business of the third kind, to tell users when, in a service the Ministry's ordinance names, their information is sent outside. Irenaxis charges nothing and earns nothing, so the operator considers that it runs no telecommunications business. It is treated as if the Article applied all the same.
 
 The pages have no script and no tag that sends information about a reader to anyone. The only request a page makes a browser send is for the site's own logo (favicon.svg). What is sent is what any browser sends (the IP address, the name of the browser and the address asked for). It is received by the operator and by Vercel, which serves the site. The purpose is to show the logo on the page. When a page is shared, the service it is shared to may fetch the card image (og.png); that service then handles the request under its own policy.
 

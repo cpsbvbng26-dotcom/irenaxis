@@ -45,7 +45,7 @@ No image from the Japan Center for Asian Historical Records is put up until the 
 
 ## Article 8 (Who runs it)
 
-Irenaxis is a citizens' group (an unincorporated association) run by one person. It has no legal personality and no consultative status with the United Nations. It is not affiliated with any organization, association or agency. Research and indexing are carried by Sophaxis, run by the same operator; Irenaxis is not a part of it.
+Irenaxis is a citizens' group (an unincorporated association) run by one person. It is a non-profit organisation, and a continuing activity beyond a hobby, but neither a sole proprietorship nor a for-profit organisation. It has no legal personality and no consultative status with the United Nations. It is not affiliated with any organization, association or agency. Research and indexing are carried by Sophaxis, run by the same operator; Irenaxis is not a part of it.
 
 ## Article 9 (The side of Truk)
 

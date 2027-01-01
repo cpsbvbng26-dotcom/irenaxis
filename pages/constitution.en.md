@@ -21,9 +21,10 @@ For its purpose, Irenaxis:
 
 ## Article 4 (Form)
 
-1. Irenaxis is an unincorporated association (a citizens' group) with no legal personality.
+1. Irenaxis is an unincorporated association (a citizens' group) with no legal personality, and a non-profit organisation.
 2. Irenaxis is not affiliated with any organization, association or agency, and is not a part of any.
 3. Irenaxis follows no religious form, and does not touch on parties or elections.
+4. Irenaxis is a continuing activity beyond a hobby, but neither a sole proprietorship nor a for-profit organisation.
 
 ## Article 5 (Seat)
 
@@ -58,3 +59,5 @@ If Irenaxis closes, this is announced on the top page at least 30 days ahead. Th
 ## Supplementary provision
 
 This constitution is in force from {{published}}.
+
+The amendment that revised Article 4(1) and added Article 4(4) is in force from 2027-01-01.
