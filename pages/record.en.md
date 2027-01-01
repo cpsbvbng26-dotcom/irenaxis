@@ -4,7 +4,9 @@ Otani Tsune is the operator's great-grandfather.
 
 ## What the sources establish
 
-One entry. The Naval Gazette of 11 September 1943 lists his investiture with the Order of the Sacred Treasure, Fourth Class, as a lieutenant of the Imperial Japanese Navy. The gazette is held by the National Institute for Defense Studies of the Ministry of Defense, and published by the Japan Center for Asian Historical Records (reference code C12070491000). The operator transcribed the entry and published it as [a source note](https://doi.org/10.5281/zenodo.22055709).
+One entry. The investiture promulgated on 11 September 1943, in the Naval Gazette (Internal Circulation Only), Extra Edition, names a Lieutenant 大谷恒 as receiving the Order of the Sacred Treasure, Fourth Class (the heading reads 「敍勲四等授瑞寶章」). The extra edition is bound in a volume of the extra editions of January to May 1944. It is held by the National Institute for Defense Studies of the Ministry of Defense, and published by the Japan Center for Asian Historical Records (source: JACAR（アジア歴史資料センター）Ref.C12070491000、海軍公報（部内限）號外　昭和十八年九月十一日發令、昭和１９年１月．昭和１９年５月　海軍公報（部内限）号外（０法令－海軍（二復）公報－１３３）（防衛省防衛研究所）).
+
+That this 大谷恒 is the operator's great-grandfather rests so far only on the name. The entry gives a rank and a name, and neither the reading of the name nor the unit or ship. The service record is to confirm it. "Otani Tsune" is the reading handed down in the family; the gazette gives none. The operator transcribed the entry and published it as [a source note](https://doi.org/10.5281/zenodo.22055709).
 
 ## What is handed down
 
@@ -12,7 +14,7 @@ The following comes from what the family hands down and from press reports. No s
 
 - He graduated from the Tokyo Higher Merchant Marine School and joined Osaka Shosen.
 - His final rank was lieutenant commander.
-- He was the chief engineer of the auxiliary cruiser Aikoku Maru.
+- He was the chief engineer of the Aikoku Maru (which is said to have been an auxiliary cruiser).
 - He died in the air raid on Truk.
 
 ## What comes next

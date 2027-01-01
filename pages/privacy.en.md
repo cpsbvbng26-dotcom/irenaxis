@@ -21,7 +21,7 @@ A change of purpose is put in [Notices of changes](./changes.html).
 
 ## What is collected
 
-The pages collect no personal data of their readers. They use no cookies and no analytics, and load nothing from other servers. No page has code or a tag that sends information about a reader to anyone. There is no form and no script.
+The pages collect no personal data of their readers. They use no cookies and no analytics, and load nothing from other servers. No page has code or a tag that sends information about a reader to anyone. There is no form and no script that runs (the top page holds only JSON-LD, data that does not run).
 
 The pages are served by Vercel. To deliver a page, Vercel processes each request, including the IP address, under its own privacy policy. Irenaxis has not turned on Vercel's analytics, and counts no views.
 
@@ -45,12 +45,15 @@ The content of an email is not published. A correction is kept in the history of
 
 ## Provision to third parties, and third parties in foreign countries
 
-Irenaxis does not provide personal data to third parties (Article 27 of the Act), except where the law requires it.
+Irenaxis does not provide personal data to third parties (Article 27 of the Act), except where the law requires it and except for the mailbox it entrusts.
 
-The operator's email is kept in iCloud Mail, provided by Apple Inc. in the United States (the Privacy Policy of Sophaxis, run by the same operator, says the same). Vercel, which serves the pages, is also a company in the United States. These are services the operator uses for its own purposes, not parties to whom Irenaxis provides personal data. Since services abroad still handle personal data, the information that Article 28 of the Act asks for is given here.
+Emails to the operator are kept in the operator's iCloud Mail mailbox. For users in Japan, the [iCloud Terms of Service](https://www.apple.com/legal/internet-services/icloud/en/terms.html) name the company that provides iCloud as iTunes K.K., in Minato-ku, Tokyo. The same terms let Apple access, use, preserve and disclose the content of an account, for example to comply with the law or to deal with security issues. As the Personal Information Protection Commission's Q&A 7-53 reads the Act, keeping the emails there is a provision of personal data. The operator treats it as entrusting iTunes K.K. with that handling (Article 27(5)(i) of the Act) and supervises it under Article 25. iTunes K.K. is a company in Japan, so this is not a provision to a third party in a foreign country under Article 28. The emails may be handled by Apple Inc. in the United States, so the operator takes the system of the United States into account in its security measures (Q&A 10-24).
+
+Vercel (United States), which serves the pages, receives requests directly from readers' browsers. Irenaxis gives Vercel no personal data. Because companies abroad may touch personal data, the following is given about the United States.
 
 - Country: the United States. Japan's Personal Information Protection Commission publishes information on its system (https://www.ppc.go.jp/enforcement/infoprovision/laws/offshore_report_america/). According to it, the United States has no comprehensive law like Japan's Act, but laws by sector and by state.
-- The measures of each company: Apple and Vercel each describe in their privacy statements how they protect personal data. Vercel says it complies with the EU-U.S. Data Privacy Framework.
+- According to the Commission's page, the United States has no adequacy decision from the EU, and has taken part in the APEC CBPR system since 25 July 2012.
+- The measures of each company: Apple (https://www.apple.com/legal/privacy/) and Vercel (https://vercel.com/legal/privacy-notice) each describe in their privacy statements how they protect personal data. Vercel says it complies with the EU-U.S. Data Privacy Framework.
 
 ## Security
 
@@ -60,7 +63,7 @@ Under the headings that Japan's Personal Information Protection Commission uses 
 - People: no one else handles personal data for Irenaxis.
 - Physical: Irenaxis has no servers or papers of its own. Emails are kept only in the operator's mailbox, never in the repository or on the site.
 - Technical: the operator's GitHub account, the only one that can change the repository, uses two-factor authentication (a fact the Privacy Policy of Sophaxis also states). The automatic steps hold no key but the token GitHub gives each run, and read no personal data.
-- The external environment: as under "third parties in foreign countries" above.
+- The external environment: emails may be handled by Apple Inc. in the United States. Taking the system of the United States into account, emails are kept only until the matter is closed (see "third parties in foreign countries" above).
 
 If a leak is of a kind that the law requires to be reported (Article 26 of the Act), the operator reports it to the Personal Information Protection Commission and tells the people concerned.
 
@@ -70,7 +73,7 @@ An email is deleted once the matter is closed. No decision about a person is mad
 
 ## People written about
 
-The pages write about Otani Tsune, who is dead, and about dead people named in the sources. The names, addresses and workplaces of living people are not written. Japan's Act protects the information of living individuals; even so, where the record of a dead person contains information about a living person, that part is not written.
+The pages write about Otani Tsune, who is dead, and about dead people named in the sources. The names, addresses and workplaces of living people are not written. Japan's Act protects the information of living individuals. Information about a dead person that is at the same time information about a living relative is that relative's personal data (the Commission's General Guidelines, 2-1), so what the family hands down is not written in a way that identifies living family members. Even so, where the record of a dead person contains information about a living person, that part is not written.
 
 ## What is published, and complaints
 
@@ -78,7 +81,7 @@ The matters that Article 32 of the Act asks for: the operator, Takuya Nemoto, ha
 
 ## Your requests
 
-A person may ask for the personal data that Irenaxis holds about them to be disclosed, corrected, no longer used or erased, by email to the address on the operator's ORCID record. The operator aims to answer within 7 days. There is no charge.
+A person may ask for the personal data that Irenaxis holds about them to be disclosed, corrected, no longer used or erased, by email to the address on the operator's ORCID record, and may ask to be told the purposes. Before answering, the operator confirms by email that the person asking is the person concerned. A request may also be made through an agent, whose authority is then confirmed as well. Disclosure is made in an electronic form widely used by email, or in the way the person asks. The operator aims to answer within 7 days. There is no charge.
 
 ## People outside Japan
 

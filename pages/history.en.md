@@ -4,8 +4,8 @@
 
 | Date | Event |
 | --- | --- |
-| 11 September 1943 | The Naval Gazette lists the investiture of Lieutenant Otani Tsune with the Order of the Sacred Treasure, Fourth Class |
-| 17 February 1944 | The air raid on Truk. The auxiliary cruiser Aikoku Maru sinks. Otani Tsune is said to have died then |
+| 11 September 1943 | The investiture of Lieutenant 大谷恒 with the Order of the Sacred Treasure, Fourth Class, is promulgated (Naval Gazette, Internal Circulation Only, Extra Edition) |
+| 17 February 1944 | The air raid on Truk (17–18 February). The Aikoku Maru sinks. Otani Tsune is said to have died then |
 | 29 December 2026 | Irenaxis is founded and its pages are published. The same day, its subtitle becomes "Records and remembrance of the Aikoku Maru and Truk" |
 
 ## Name

@@ -8,7 +8,7 @@ The name of this association is Irenaxis.
 
 ## Article 2 (Purpose)
 
-The purpose of Irenaxis is to keep, from the sources, the records of the auxiliary cruiser Aikoku Maru, sunk in the air raid on Truk, and of those who died in her, and to remember them.
+The purpose of Irenaxis is to keep, from the sources, the records of the Aikoku Maru, sunk in the air raid on Truk, and of those who died in her, and to remember them.
 
 ## Article 3 (Work)
 
@@ -24,7 +24,7 @@ For its purpose, Irenaxis:
 1. Irenaxis is an unincorporated association (a citizens' group) with no legal personality, and a non-profit organisation.
 2. Irenaxis is not affiliated with any organization, association or agency, and is not a part of any.
 3. Irenaxis follows no religious form, and does not touch on parties or elections.
-4. Irenaxis is a continuing activity beyond a hobby, but neither a sole proprietorship nor a for-profit organisation.
+4. Irenaxis is a continuing activity beyond a hobby, but not a business run for income and not a for-profit organisation. In law, it is the operator's own activity.
 
 ## Article 5 (Seat)
 

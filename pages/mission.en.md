@@ -4,9 +4,9 @@ This page says why Irenaxis is run, and what this statement is and is not. The J
 
 ## Article 1 (Purpose)
 
-Irenaxis is a place to keep, from the sources, the records of the auxiliary cruiser Aikoku Maru, sunk in the air raid on Truk, and of those who died in her, and to remember them.
+Irenaxis is a place to keep, from the sources, the records of the Aikoku Maru, sunk in the air raid on Truk, and of those who died in her, and to remember them.
 
-The Aikoku Maru was a ship of Osaka Shosen, requisitioned and made an auxiliary cruiser. For each of those who died in her, Irenaxis confirms what the sources can confirm, and says plainly what they cannot. The first is the operator's great-grandfather, Otani Tsune.
+The Aikoku Maru was a ship of Osaka Shosen, requisitioned by the navy. How her rating changed is written only once the sources confirm it. For each of those who died in her, Irenaxis confirms what the sources can confirm, and says plainly what they cannot. The first is the operator's great-grandfather, Otani Tsune.
 
 ## Article 2 (What this statement is)
 
@@ -45,11 +45,11 @@ No image from the Japan Center for Asian Historical Records is put up until the 
 
 ## Article 8 (Who runs it)
 
-Irenaxis is a citizens' group (an unincorporated association) run by one person. It is a non-profit organisation, and a continuing activity beyond a hobby, but neither a sole proprietorship nor a for-profit organisation. It has no legal personality and no consultative status with the United Nations. It is not affiliated with any organization, association or agency. Research and indexing are carried by Sophaxis, run by the same operator; Irenaxis is not a part of it.
+Irenaxis is a citizens' group (an unincorporated association) run by one person. In law, it is the operator's own activity. It is a non-profit organisation, and a continuing activity beyond a hobby, but not a business run for income and not a for-profit organisation. It has no legal personality and no consultative status with the United Nations. It is not affiliated with any organization, association or agency. Research and indexing are carried by Sophaxis, run by the same operator; Irenaxis is not a part of it.
 
 ## Article 9 (The side of Truk)
 
-Truk, where the Aikoku Maru sank, is now Chuuk State, in the Federated States of Micronesia. Irenaxis also keeps the record as seen from the side of the sunken ships and of that place. It reads the law of that place and keeps it ([Days of remembrance](./days.html)).
+Truk, where the Aikoku Maru sank, lies in what is now Chuuk State, in the Federated States of Micronesia. Irenaxis also keeps the record as seen from the side of the sunken ships and of that place. It reads the law of that place and keeps it ([Days of remembrance](./days.html)).
 
 ## Article 10 (Changes)
 
