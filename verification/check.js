@@ -105,7 +105,7 @@ ok('the terms keep liability for intent and gross negligence, apply the Consumer
 /* 13. Privacy: the operator's address on request, the Act applied in full, emails read in person and not given to a language model,
  * no representative under Article 27 with the reason, and the request rights. */
 const privOk = (ja, en) => ja.includes('求めれば、遅れなく示します') && ja.includes('同法をすべて当てはめます') && ja.includes('言語モデルには渡しません') && ja.includes('第 27 条の代理人を置いていません') && ja.includes('開示・訂正・利用の停止・消去')
-  && en.includes('given without delay to a person') && en.includes('applies Japan\'s Act on the Protection of Personal Information in full') && en.includes('No email is given to a language model') && en.includes('no representative under Article 27') && en.includes('disclosed, corrected, no longer used or erased');
+  && en.includes('given without delay to a person') && en.includes('Irenaxis applies that Act in full, with its operator as a business operator handling personal information under it') && en.includes('No email is given to a language model') && en.includes('no representative under Article 27') && en.includes('disclosed, corrected, no longer used or erased');
 ok('the privacy policy gives the address on request, applies the Act in full, keeps email from language models, explains Article 27 and lists the requests, in both languages (and a broken copy is refused)',
   privOk(pages['privacy.ja.md'], pages['privacy.en.md']) && !privOk(pages['privacy.ja.md'].replace('言語モデルには渡しません', '言語モデルで要約します'), pages['privacy.en.md']));
 
@@ -262,6 +262,24 @@ const WF = fs.readdirSync(path.join(ROOT, '.github', 'workflows')).filter((f) =>
 const autoOk = (ja, en, wf) => wf.every((w) => ja.includes('.github/workflows/' + w) && en.includes('.github/workflows/' + w)) && ja.includes('言語モデルを使いません') && en.includes('uses no language model');
 ok('the page of what runs by itself lists all ' + WF.length + ' workflows in both languages and says none uses a language model (and a broken copy is refused)',
   autoOk(pages['automation.ja.md'], pages['automation.en.md'], WF) && !autoOk(pages['automation.ja.md'], pages['automation.en.md'], WF.concat(['new.yml'])));
+
+/* 34. What kind of activity Irenaxis is (2027-01-01): a non-profit organisation, continuing beyond a hobby, neither a sole
+ * proprietorship nor a for-profit organisation; within the Hobby plan because it is non-commercial ("or" in section 4); the
+ * Consumer Contract Act and the Act on the Protection of Personal Information applied directly, no longer "as if". */
+const kindOk = (p) => p['mission.ja.md'].includes('Irenaxis は非営利の組織で、趣味の範囲を超えて続ける活動ですが、個人事業でも営利団体でもありません。')
+  && p['mission.en.md'].includes('It is a non-profit organisation, and a continuing activity beyond a hobby, but neither a sole proprietorship nor a for-profit organisation.')
+  && p['constitution.ja.md'].includes('4. Irenaxis は、趣味の範囲を超えて続ける活動ですが、個人事業でも営利団体でもありません。')
+  && p['constitution.en.md'].includes('4. Irenaxis is a continuing activity beyond a hobby, but neither a sole proprietorship nor a for-profit organisation.')
+  && p['constitution.ja.md'].includes('2027-01-01 から効力を持ちます') && p['constitution.en.md'].includes('in force from 2027-01-01')
+  && p['governance.ja.md'].includes('この条は「or」で結ばれているので、趣味の範囲を超えて続ける活動でも、営利でなければこのプランに収まると読みます。')
+  && p['governance.en.md'].includes('The section joins the two with "or", so an activity that continues beyond a hobby still fits the plan as long as it is non-commercial.')
+  && p['terms.ja.md'].includes('消費者契約法 第 2 条第 2 項のいう事業は、営利を問わない反復継続の活動を含むと読まれています。')
+  && p['terms.en.md'].includes('Article 2(2) of Japan\'s Consumer Contract Act is read as including a repeated, continuing activity whether or not it seeks profit.')
+  && watched.has('412AC0000000061:2')
+  && !Object.entries(p).some(([k, v]) => /であるかのように(?:当てはめ|、同法)|as if (?:its|the) operator were a business operator|趣味で Irenaxis|as a hobby/.test(v));
+ok('what kind of activity Irenaxis is: a non-profit organisation beyond a hobby, neither a sole proprietorship nor a for-profit organisation, within the Hobby plan because non-commercial, and the two Acts applied directly, in both languages (and two broken copies are refused)',
+  kindOk(pages) && !kindOk(Object.assign({}, pages, { 'privacy.en.md': pages['privacy.en.md'] + ' as if its operator were a business operator' }))
+  && !kindOk(Object.assign({}, pages, { 'governance.ja.md': pages['governance.ja.md'].replace('「or」で結ばれているので', '「and」で結ばれているので') })));
 
 console.log('\n' + (fails.length ? `${pass} passed, ${fails.length} failed.\n` + fails.map((f) => '  - ' + f).join('\n') : `${pass} checks passed.`));
 process.exit(fails.length ? 1 : 0);
