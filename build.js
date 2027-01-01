@@ -243,7 +243,16 @@ function build() {
       n++;
     }
   }
-  fs.writeFileSync(path.join(OUT, '404.html'), page('404', 'ja', md('# 頁が見つかりません\n\nこの頁はありません。[トップの頁](./index.ja.html)からたどれます。\n\nThis page does not exist. See [the top page](./index.html).')));
+  /* The 404 page is served at any missing address, however deep, so its links are root-absolute. It names no canonical
+   * address and no other language, is not indexed, and marks its English line as English. */
+  const notFound = page('404', 'ja', md('# 頁が見つかりません\n\nこの頁はありません。[トップの頁](./index.ja.html)からたどれます。\n\nThis page does not exist. See [the top page](./index.html).'))
+    .replace(/<link rel="(?:canonical|alternate)" hreflang="[^"]*" href="[^"]*">\n|<link rel="canonical" href="[^"]*">\n/g, '')
+    .replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"')
+    .replace(/(href|src)="\.\/404(?:\.ja)?\.html"/g, '$1="/index.html"')
+    .replace(/(href|src)="\.\//g, '$1="/')
+    .replace(/<meta property="og:url" content="[^"]*">\n/, '')
+    .replace('<p>This page does not exist.', '<p lang="en">This page does not exist.');
+  fs.writeFileSync(path.join(OUT, '404.html'), notFound);
   fs.writeFileSync(path.join(OUT, 'favicon.svg'), FAVICON);
   fs.copyFileSync(path.join(ROOT, 'static', 'og.png'), path.join(OUT, 'og.png'));
   fs.writeFileSync(path.join(OUT, 'feed.xml'), feed());
