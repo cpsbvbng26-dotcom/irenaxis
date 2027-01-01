@@ -2,7 +2,7 @@
 
 Three days in the year are kept as days of remembrance.
 
-- 17 February: the day of the air raid on Truk.
+- 17 February: the day the Aikoku Maru sank in the air raid on Truk (17–18 February 1944).
 - The day of the spring memorial ceremony for seafarers lost in war and in the line of duty, at Kannonzaki. The day is set each year.
 - 15 August.
 
@@ -10,7 +10,7 @@ Remembrance follows no religious form.
 
 ## The side of Truk
 
-Truk is now Chuuk State, in the Federated States of Micronesia. The ships sunk in its lagoon are protected by the law of that place.
+The Truk islands lie in what is now Chuuk State, in the Federated States of Micronesia. The ships sunk in its lagoon are protected by the law of that place.
 
 - All ships, vessels and aircraft, and all parts of them and all other objects, non-military items included, that belonged to or were part of the armed forces of Japan and were sunk or deposited in the lagoon before 31 December 1945 are State monuments (Chuuk State law, section 1702).
 - Anyone who dives to them to examine them must first obtain a permit from a licensed diving shop, and must go with a certified diving guide from such a shop (section 1705).

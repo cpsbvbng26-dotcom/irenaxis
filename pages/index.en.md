@@ -2,7 +2,7 @@
 
 {{subtitle}}
 
-Irenaxis is a citizens' group (an unincorporated association) run by one person, for the records and remembrance of the auxiliary cruiser Aikoku Maru, sunk in the air raid on Truk, and of those who died in her. It has no legal personality and no consultative status with the United Nations.
+Irenaxis is a citizens' group (an unincorporated association) run by one person, for the records and remembrance of the Aikoku Maru, sunk in the air raid on Truk, and of those who died in her. It has no legal personality and no consultative status with the United Nations.
 
 Its first task is to check the record of the operator's great-grandfather, Otani Tsune, against the national records. The details are in [The record of Otani Tsune](./record.html).
 

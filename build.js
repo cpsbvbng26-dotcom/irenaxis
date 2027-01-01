@@ -173,7 +173,7 @@ ${draft}${body}
 <footer><div class="wrap">
 <p>${ja ? `運営：${esc(SITE.operatorJa || SITE.operator)}（<a href="https://orcid.org/${SITE.orcid}">ORCID ${SITE.orcid}</a>）。任意団体で、法人格はありません。金銭も寄付も受け取りません。` : `Run by ${esc(SITE.operator)} (<a href="https://orcid.org/${SITE.orcid}">ORCID ${SITE.orcid}</a>). An unincorporated association with no legal personality. It accepts no money and no donations.`}</p>
 <nav aria-label="${ja ? '定めと記録' : 'Policies and records'}">${foot}</nav>
-<p>${ja ? 'Claude Code（Anthropic）を使って書いています。開示であって推薦ではなく、Claude は著者ではありません。文は CC BY 4.0、実装は MIT。クッキーも解析も使わず、ほかのサーバーから何も読み込みません。' : 'Written with Claude Code (Anthropic), as a disclosure, not an endorsement; Claude is not an author. Text CC BY 4.0, code MIT. No cookies, no analytics, and nothing loaded from other servers.'} <a href="https://github.com/cpsbvbng26-dotcom/irenaxis">${ja ? 'ソース' : 'Source'}</a></p>
+<p>${ja ? 'Claude Code（Anthropic）を使って書いています。開示であって推薦ではなく、Claude は著者ではありません。文は <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>、実装は MIT。クッキーも解析も使わず、ほかのサーバーから何も読み込みません。' : 'Written with Claude Code (Anthropic), as a disclosure, not an endorsement; Claude is not an author. Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code MIT. No cookies, no analytics, and nothing loaded from other servers.'} <a href="https://github.com/cpsbvbng26-dotcom/irenaxis">${ja ? 'ソース' : 'Source'}</a></p>
 <p>${ja ? '更新：不定期（史料を確かめるたびに加えます。頁と条文は毎週、機械で確かめています）。最終更新' : 'Updates: irregular (a record is added whenever it has been checked; the pages and the articles of law are checked by machine every week). Last updated'}${ja ? '：' : ': '}<time datetime="${SITE.updated}">${SITE.updated}</time></p>
 </div></footer>
 </body>
@@ -195,8 +195,8 @@ function factBox(lang) {
   const c = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'confirmed.json'), 'utf8'));
   const ja = lang === 'ja';
   const items = c.map((x) => ja
-    ? `<p>${esc(x.date.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$1 年 $2 月 $3 日'))}の${esc(x.source)}：${esc(x.what)}（${esc(x.holder)}、${esc(x.ref)}。<a href="https://doi.org/${esc(x.doi)}">翻刻</a>）</p>`
-    : `<p>The Naval Gazette of ${esc(new Date(x.date + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }))}: the investiture as a lieutenant with the Order of the Sacred Treasure, Fourth Class (${esc(x.ref)}; <a href="https://doi.org/${esc(x.doi)}">transcription</a>)</p>`).join('');
+    ? `<p>${esc(x.date.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$1 年 $2 月 $3 日'))}発令の叙勲（${esc(x.source)}）：${esc(x.what)}（${esc(x.holder)}、${esc(x.ref)}。<a href="https://doi.org/${esc(x.doi)}">翻刻</a>）</p>`
+    : `<p>The investiture promulgated on ${esc(new Date(x.date + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }))} (Naval Gazette, Internal Circulation Only, Extra Edition): a Lieutenant 大谷恒 with the Order of the Sacred Treasure, Fourth Class; that he is the great-grandfather rests so far only on the name (${esc(x.ref)}; <a href="https://doi.org/${esc(x.doi)}">transcription</a>)</p>`).join('');
   return `<div class="fact"><p><b>${ja ? `史料で確かめられていること（${c.length} 件）` : `What the sources establish (${c.length})`}</b></p>${items}<p>${ja ? 'ほかのことは、家の伝えと報道によるもので、まだ史料で確かめていません。' : 'Everything else comes from what the family hands down and from press reports, and is not yet confirmed.'}</p></div>`;
 }
 
@@ -243,7 +243,16 @@ function build() {
       n++;
     }
   }
-  fs.writeFileSync(path.join(OUT, '404.html'), page('404', 'ja', md('# 頁が見つかりません\n\nこの頁はありません。[トップの頁](./index.ja.html)からたどれます。\n\nThis page does not exist. See [the top page](./index.html).')));
+  /* The 404 page is served at any missing address, however deep, so its links are root-absolute. It names no canonical
+   * address and no other language, is not indexed, and marks its English line as English. */
+  const notFound = page('404', 'ja', md('# 頁が見つかりません\n\nこの頁はありません。[トップの頁](./index.ja.html)からたどれます。\n\nThis page does not exist. See [the top page](./index.html).'))
+    .replace(/<link rel="(?:canonical|alternate)" hreflang="[^"]*" href="[^"]*">\n|<link rel="canonical" href="[^"]*">\n/g, '')
+    .replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"')
+    .replace(/(href|src)="\.\/404(?:\.ja)?\.html"/g, '$1="/index.html"')
+    .replace(/(href|src)="\.\//g, '$1="/')
+    .replace(/<meta property="og:url" content="[^"]*">\n/, '')
+    .replace('<p>This page does not exist.', '<p lang="en">This page does not exist.');
+  fs.writeFileSync(path.join(OUT, '404.html'), notFound);
   fs.writeFileSync(path.join(OUT, 'favicon.svg'), FAVICON);
   fs.copyFileSync(path.join(ROOT, 'static', 'og.png'), path.join(OUT, 'og.png'));
   fs.writeFileSync(path.join(OUT, 'feed.xml'), feed());

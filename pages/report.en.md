@@ -6,7 +6,7 @@ A report under Article 7(4) of the Constitution. It covers 29 to 31 December 202
 
 - Irenaxis was founded on 29 December 2026, and its pages were published.
 - {{pageCount}} pages are published, in Japanese and in English.
-- {{confirmedCount}} entry has been confirmed from the sources (the investiture in the Naval Gazette of 11 September 1943).
+- {{confirmedCount}} entry has been confirmed from the sources (the investiture promulgated on 11 September 1943, Naval Gazette, Internal Circulation Only, Extra Edition).
 - {{checkCount}} checks run whenever a page changes. None uses a language model.
 - {{statuteCount}} articles of law that the legal review relies on are fetched from e-Gov and compared every week.
 
