@@ -47,19 +47,22 @@ ok('the only images are the site\'s own logo and sharing card, no page has an <i
   !imgs(siteHtml) && JSON.stringify(imageFiles.sort()) === JSON.stringify(OWN.slice().sort()) && imgs(siteHtml + '<img src="x.png">') && imgs(siteHtml + '<a href="https://example.org/a.jpg">'));
 
 /* 4. The facts of the record, the same in both languages: one confirmed source, its date and reference code, and what is handed down. */
-const factsOk = (ja, en) => ja.includes('1943 年 9 月 11 日の海軍公報') && ja.includes('C12070491000') && ja.includes('10.5281/zenodo.22055709') && ja.includes('史料ではまだ確かめていません')
-  && en.includes('11 September 1943') && en.includes('C12070491000') && en.includes('10.5281/zenodo.22055709') && en.includes('No source has confirmed it yet')
+const factsOk = (ja, en) => ja.includes('1943 年 9 月 11 日発令の叙勲の記載が、海軍公報（部内限）號外にあります。') && ja.includes('C12070491000')
+  && ja.includes('この記載の大谷恒が運営者の曾祖父と同じ人であることは、名が同じことのほかに、まだ史料で確かめていません。')
+  && en.includes('That this 大谷恒 is the operator\'s great-grandfather rests so far only on the name.') && ja.includes('10.5281/zenodo.22055709') && ja.includes('史料ではまだ確かめていません')
+  && en.includes('The investiture promulgated on 11 September 1943, in the Naval Gazette (Internal Circulation Only), Extra Edition') && en.includes('C12070491000') && en.includes('10.5281/zenodo.22055709') && en.includes('No source has confirmed it yet')
   && (ja.match(/^- /gm) || []).length === (en.match(/^- /gm) || []).length;
-ok('the record gives one confirmed source with its date, reference code and DOI, and keeps what is handed down apart, alike in both languages (and two broken copies are refused)',
+ok('the record gives one confirmed source with the day the investiture was promulgated, its reference code and DOI, says that the same name is so far the only link to the great-grandfather, and keeps what is handed down apart, alike in both languages (and three broken copies are refused)',
   factsOk(pages['record.ja.md'], pages['record.en.md']) && !factsOk(pages['record.ja.md'].replace('C12070491000', 'C12070491001'), pages['record.en.md'])
+  && !factsOk(pages['record.ja.md'].replace('名が同じことのほかに、まだ史料で確かめていません。', ''), pages['record.en.md'])
   && !factsOk(pages['record.ja.md'], pages['record.en.md'].replace(/^- His final rank.*\n/m, '')));
 
 /* 5. The three days, alike in both languages, and 17 February is the day of the raid, not the ceremony. */
-const daysOk = (ja, en) => /2 月 17 日：トラック島空襲の日/.test(ja) && /春の戦没・殉職船員追悼式の日（観音崎）/.test(ja) && /8 月 15 日/.test(ja) && !/2 月 17 日[^\n]*観音崎/.test(ja)
-  && /17 February: the day of the air raid on Truk/.test(en) && /spring memorial ceremony[^\n]*Kannonzaki/.test(en) && /15 August/.test(en)
+const daysOk = (ja, en) => /2 月 17 日：トラック島空襲（1944 年 2 月 17〜18 日）で愛国丸が沈んだ日/.test(ja) && /春の戦没・殉職船員追悼式の日（観音崎）/.test(ja) && /8 月 15 日/.test(ja) && !/2 月 17 日[^\n]*観音崎/.test(ja)
+  && /17 February: the day the Aikoku Maru sank in the air raid on Truk \(17–18 February 1944\)/.test(en) && /spring memorial ceremony[^\n]*Kannonzaki/.test(en) && /15 August/.test(en)
   && (ja.split('\n## ')[0].match(/^- /gm) || []).length === 3 && (en.split('\n## ')[0].match(/^- /gm) || []).length === 3;
 ok('the three days are the same in both languages, and 17 February is the raid, not the ceremony at Kannonzaki (and a broken copy is refused)',
-  daysOk(pages['days.ja.md'], pages['days.en.md']) && !daysOk(pages['days.ja.md'].replace('2 月 17 日：トラック島空襲の日です。', '2 月 17 日：観音崎の追悼式です。'), pages['days.en.md']));
+  daysOk(pages['days.ja.md'], pages['days.en.md']) && !daysOk(pages['days.ja.md'].replace('2 月 17 日：トラック島空襲（1944 年 2 月 17〜18 日）で愛国丸が沈んだ日です。', '2 月 17 日：観音崎の追悼式です。'), pages['days.en.md']));
 
 /* 6. The form: unincorporated, no legal personality, no consultative status, no money; on the top page and the policy page, in both languages. */
 /* 2026-12-29: the user chose a citizens' group over an international NGO, so no page calls Irenaxis international. */
@@ -266,10 +269,10 @@ ok('the page of what runs by itself lists all ' + WF.length + ' workflows in bot
 /* 34. What kind of activity Irenaxis is (2027-01-01): a non-profit organisation, continuing beyond a hobby, neither a sole
  * proprietorship nor a for-profit organisation; within the Hobby plan because it is non-commercial ("or" in section 4); the
  * Consumer Contract Act and the Act on the Protection of Personal Information applied directly, no longer "as if". */
-const kindOk = (p) => p['mission.ja.md'].includes('Irenaxis は非営利の組織で、趣味の範囲を超えて続ける活動ですが、個人事業でも営利団体でもありません。')
-  && p['mission.en.md'].includes('It is a non-profit organisation, and a continuing activity beyond a hobby, but neither a sole proprietorship nor a for-profit organisation.')
-  && p['constitution.ja.md'].includes('4. Irenaxis は、趣味の範囲を超えて続ける活動ですが、個人事業でも営利団体でもありません。')
-  && p['constitution.en.md'].includes('4. Irenaxis is a continuing activity beyond a hobby, but neither a sole proprietorship nor a for-profit organisation.')
+const kindOk = (p) => p['mission.ja.md'].includes('法の上では、運営者個人の活動です。Irenaxis は非営利の組織で、趣味の範囲を超えて続ける活動ですが、収入を得るための事業でも、営利団体でもありません。')
+  && p['mission.en.md'].includes('In law, it is the operator\'s own activity. It is a non-profit organisation, and a continuing activity beyond a hobby, but not a business run for income and not a for-profit organisation.')
+  && p['constitution.ja.md'].includes('4. Irenaxis は、趣味の範囲を超えて続ける活動ですが、収入を得るための事業でも、営利団体でもありません。法の上では、運営者個人の活動です。')
+  && p['constitution.en.md'].includes('4. Irenaxis is a continuing activity beyond a hobby, but not a business run for income and not a for-profit organisation. In law, it is the operator\'s own activity.')
   && p['constitution.ja.md'].includes('2027-01-01 から効力を持ちます') && p['constitution.en.md'].includes('in force from 2027-01-01')
   && p['governance.ja.md'].includes('この条は「or」で結ばれているので、趣味の範囲を超えて続ける活動でも、営利でなければこのプランに収まると読みます。')
   && p['governance.en.md'].includes('The section joins the two with "or", so an activity that continues beyond a hobby still fits the plan as long as it is non-commercial.')
@@ -277,7 +280,7 @@ const kindOk = (p) => p['mission.ja.md'].includes('Irenaxis は非営利の組�
   && p['terms.en.md'].includes('Article 2(2) of Japan\'s Consumer Contract Act is read as including a repeated, continuing activity whether or not it seeks profit.')
   && watched.has('412AC0000000061:2')
   && !Object.entries(p).some(([k, v]) => /であるかのように(?:当てはめ|、同法)|as if (?:its|the) operator were a business operator|趣味で Irenaxis|as a hobby/.test(v));
-ok('what kind of activity Irenaxis is: a non-profit organisation beyond a hobby, neither a sole proprietorship nor a for-profit organisation, within the Hobby plan because non-commercial, and the two Acts applied directly, in both languages (and two broken copies are refused)',
+ok('what kind of activity Irenaxis is: a non-profit organisation beyond a hobby and the operator\'s own activity in law, not a business run for income nor a for-profit organisation, within the Hobby plan because non-commercial, and the two Acts applied directly, in both languages (and two broken copies are refused)',
   kindOk(pages) && !kindOk(Object.assign({}, pages, { 'privacy.en.md': pages['privacy.en.md'] + ' as if its operator were a business operator' }))
   && !kindOk(Object.assign({}, pages, { 'governance.ja.md': pages['governance.ja.md'].replace('「or」で結ばれているので', '「and」で結ばれているので') })));
 
