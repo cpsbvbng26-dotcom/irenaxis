@@ -46,7 +46,7 @@ The responsibility for an act done against these terms, or outside them, lies wi
 
 The pages give fact as far as it has been checked, as they are. They are not guaranteed to be free of error, or always reachable. An error, once known, is corrected under [Corrections and removal](./takedown.html).
 
-The operator is liable, as Japanese law provides, for loss that the operator causes by intent or negligence. These terms do not limit any liability that the law does not allow to be limited, and do not exclude or limit liability for intent or gross negligence.
+The operator is liable, as Japanese law provides, for loss that the operator causes by intent or negligence. Since Irenaxis makes no contract with its readers, this is liability in tort under Article 709 of the Civil Code. These terms do not limit any liability that the law does not allow to be limited, and do not exclude or limit liability for intent or gross negligence.
 
 Irenaxis makes no contract with its readers, so there is no consumer contract between it and them. The business (事業) in Article 2(2) of Japan's Consumer Contract Act is read as including a repeated, continuing activity whether or not it seeks profit. The operator runs Irenaxis as a continuing non-profit activity beyond a hobby, and would follow that Act as a business operator under it in any contract with a reader. Until then, following Article 3(1) of that Act, these terms are written to be clear and plain. These terms can be read at any time on this page, in Japanese and in English.
 
